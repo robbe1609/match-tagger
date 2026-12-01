@@ -328,11 +328,21 @@ td.zero{color:var(--line)}
 .side-foot .sync{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:left}
 .side-minib{background:none;border:0;color:var(--hero-muted);padding:4px;border-radius:6px;flex:none}.side-minib:hover{color:var(--hero-ink);background:rgba(255,255,255,.08)}
 .side-backdrop{display:none}
+.se-head{display:flex;flex-direction:column;gap:3px;padding:2px 4px 8px;color:var(--hero-ink)}.se-head .hint{color:var(--hero-muted);font-size:12.5px}
+.se-row{display:flex;align-items:center;gap:6px;padding:7px 4px 7px 6px;border-radius:8px;background:rgba(255,255,255,.05);color:var(--hero-ink);margin-bottom:3px;cursor:grab;font-size:14px;font-weight:600}
+.se-row.off{opacity:.45}.se-row.dragging{opacity:.3}.se-row.drop-b{box-shadow:inset 0 3px 0 var(--hero-accent)}.se-row.drop-a{box-shadow:inset 0 -3px 0 var(--hero-accent)}
+.se-grip{color:var(--hero-muted);letter-spacing:-2px;font-size:12px}.se-l{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-links .se-b,.se-b{display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:22px;flex:none;gap:0;background:none;border:0;color:var(--hero-muted);padding:3px 3px;border-radius:5px;font-weight:700;font-size:14px;cursor:pointer}.se-b:hover:not(:disabled){color:var(--hero-ink);background:rgba(255,255,255,.1)}.se-b:disabled{opacity:.3}
+.se-eye svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;vertical-align:-3px}
+.se-sub{margin:0 0 6px 12px;padding-left:6px;border-left:1px solid rgba(255,255,255,.14)}
+.se-foot{display:flex;justify-content:space-between;gap:8px;margin-top:8px}.nav-links .se-foot .btn{width:auto;flex:none;justify-content:center;padding:6px 16px}
+.se-foot .btn.ghost{color:var(--hero-muted);border-color:rgba(255,255,255,.2);background:none}
 @media (min-width:1000px){
   body.has-side{padding-left:var(--sidew)}
   .nav{position:fixed;left:0;top:0;bottom:0;width:var(--sidew);display:flex;flex-direction:column;gap:18px;padding:18px 12px 12px;padding-top:max(18px,env(safe-area-inset-top,0px));box-sizing:border-box;transition:width .18s}
   .side-top{padding:0 4px}
   body.side-mini{--sidew:72px}
+  body.side-edit{--sidew:300px}
   body.side-mini .nav-brand span,body.side-mini .nav-links button span,body.side-mini .side-new span,body.side-mini .side-car,body.side-mini .sync span{display:none}
   body.side-mini .nav-links button,body.side-mini .side-new{justify-content:center;padding:10px 0}
   body.side-mini .side-sub{margin-left:0;padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);padding:4px 0}
@@ -396,8 +406,17 @@ button.res:hover{transform:translateY(-1px)}
 .scorers{font-size:14px;color:var(--hero-muted)}
 .last .btn{background:transparent;color:var(--hero-ink);border-color:var(--hero-line)}
 .last .btn.primary{background:var(--hero-accent);color:var(--hero-accent-ink);border-color:var(--hero-accent)}
-.tiles{position:relative;margin-top:-64px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-@media (max-width:1000px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tiles{position:relative;margin-top:-64px;display:grid;grid-template-columns:repeat(var(--tcols,4),minmax(0,1fr));gap:12px}
+.tiles-edit{position:absolute;right:0;top:-32px;background:none;border:0;color:var(--hero-muted);font-weight:700;font-size:13px;padding:4px 2px;cursor:pointer}.tiles-edit:hover{color:var(--hero-ink)}
+.tiles.editing .tile{cursor:default;transform:none}
+.tile-t{font-family:var(--f-display);font-weight:700;font-size:24px;margin-top:auto;border:1px dashed var(--line);border-radius:8px;padding:2px 6px;background:transparent;color:inherit;width:100%;box-sizing:border-box}
+.tile-d{font:inherit;font-size:14px;border:1px dashed var(--line);border-radius:8px;padding:4px 6px;background:transparent;color:inherit;resize:none;width:100%;box-sizing:border-box}
+.tile.primary .tile-t,.tile.primary .tile-d{border-color:rgba(255,255,255,.45)}
+.tile-tools{display:flex;gap:4px}.tile-tools button{min-width:30px;height:28px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);font-weight:700;padding:0 6px}
+.tile-tools button:disabled{opacity:.35}.tile-tools button[aria-pressed="true"]{background:#FFD400;border-color:#FFD400;color:#0B0F14}
+.tile .tile-go{font-size:12px;opacity:.7;min-height:0!important}
+.tile-add{border-style:dashed;box-shadow:none;justify-content:center;gap:10px}.tile-add select{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+@media (max-width:1000px){.tiles{grid-template-columns:repeat(min(2,var(--tcols,4)),minmax(0,1fr))}}
 @media (max-width:520px){.tiles{grid-template-columns:minmax(0,1fr)}}
 .tile{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;box-shadow:var(--shadow-lg);color:var(--ink);min-height:156px;transition:transform .15s ease,border-color .15s ease}
 .tile:hover{transform:translateY(-3px);border-color:var(--accent)}
@@ -1703,16 +1722,12 @@ body.tb-dragging,body.tb-dragging *{cursor:grabbing!important;user-select:none!i
 
 <nav class="nav side" aria-label="Main">
   <div class="side-top"><button class="side-burger" data-sidetoggle aria-label="Open the menu" aria-expanded="false" aria-controls="sideBody"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <button class="nav-brand" data-go="calendar" aria-label="Match Tagger calendar"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="5.5" width="29" height="21" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16" y1="5.5" x2="16" y2="26.5" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="25" cy="16" r="3" fill="var(--hero-accent)"/></svg><span>Match Tagger</span></button><button class="btn primary sm side-newm" data-go="new" aria-label="New match">+ Match</button></div>
+  <button class="nav-brand" data-go="home" aria-label="Match Tagger overview"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="5.5" width="29" height="21" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16" y1="5.5" x2="16" y2="26.5" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="25" cy="16" r="3" fill="var(--hero-accent)"/></svg><span>Match Tagger</span></button><button class="btn primary sm side-newm" data-go="new" aria-label="New match">+ Match</button></div>
   <div class="side-body" id="sideBody">
   <button class="btn primary side-new" data-go="new" title="New match"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>New match</span></button>
-  <div class="nav-links">
-    <button data-go="calendar" data-nav="calendar" title="Calendar"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Calendar</span></button><button data-go="week" data-nav="week" title="Week planner"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9 4.5v15M15 4.5v15"/></svg><span>Week</span></button>
-    <button class="side-grp" id="navVideo" data-sidegrp aria-expanded="true" aria-controls="navVideoItems" title="Video"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M10.5 9.5v5l4.2-2.5z" fill="currentColor" stroke="none"/></svg><span>Video</span><svg class="side-car" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></button>
-    <div class="side-sub" id="navVideoItems"><button data-go="matches" data-nav="matches" title="Analyses"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V11M10 19V6M15 19v-5M20 19V9"/></svg><span>Analyses</span></button><button data-go="studio" data-nav="studio" title="Video editor"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13 7l3 3"/></svg><span>Video editor</span></button><button data-go="presentations" data-nav="presentations" title="Presentations"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="11" rx="1.5"/><path d="M12 15v5M8 20h8"/></svg><span>Presentations</span></button><button data-go="portal" data-nav="portal" title="Player portal"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><path d="M3.5 19c.8-3 2.9-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/><circle cx="17" cy="8" r="2.3"/><path d="M16 13.2c2.3-.3 4 .9 4.6 3.3"/></svg><span>Portal</span></button><button data-go="team" data-nav="team" title="Team"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.8-7 10-4-2.2-7-5.5-7-10V6z"/></svg><span>Team</span></button></div>
-    <button data-go="players" data-nav="players" title="Players"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 3.6-6 7-6s6 2 7 6"/></svg><span>Players</span></button><button data-go="tactics" data-nav="tactics" title="Tactics"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><circle cx="12" cy="12" r="2.6"/></svg><span>Tactics</span></button><button data-go="meetings" data-nav="meetings" title="Meetings"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span>Meetings</span></button><button data-go="home" data-nav="home" title="Overview"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Overview</span></button>
-  </div>
+  <div class="nav-links" id="sideLinks"></div>
   <div class="side-foot"><button class="sync" id="sync" data-od title="Your Match Tagger folder"><i></i><span>Opening folder…</span></button>
+    <button class="side-minib" data-navedit aria-label="Arrange the menu" title="Arrange the menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h7"/><circle cx="17" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg></button>
     <button class="side-minib" data-sidemini aria-label="Make the menu narrower" title="Make the menu narrower"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button></div>
   </div>
 </nav>
@@ -2143,7 +2158,7 @@ async function connectDb(){
     col=true; lastSync=Date.now(); linkAll(); if(view==='match') renderLiveBar();
     if(changedCurrent){ if(store[M.id]) M=store[M.id]; renderAll(); } else renderDrawer();
     lsSave(); setSync('cloud'); flush();
-    refreshVideos(); plSync(); tbSync(); mgSync(); pzSync(); phSync(); if(syncLinkedNames()&&view!=='match') renderView(); if(view==='portal'){ po.players=null; po.err=''; setTimeout(()=>poLoad(true),300); }
+    refreshVideos(); plSync(); tbSync(); mgSync(); pzSync(); phSync(); renderSideNav(); if(syncLinkedNames()&&view!=='match') renderView(); if(view==='portal'){ po.players=null; po.err=''; setTimeout(()=>poLoad(true),300); }
   }catch(e){ console.error(e); if(e&&e.name==='AuthError'){ authLost(); return; } setSync('error'); toast(FSX.kind==='cloud'?'Could not reach your online storage. Your work is kept in this browser and saved online as soon as the connection is back.':'Could not open your Match Tagger folder. Your work is kept in this browser. Click the status at the top to reconnect.'); clearTimeout(ui.retryT); if(FSX.kind==='cloud') ui.retryT=setTimeout(connectDb,20000); }
 }
 const localMode=()=>{ try{ return localStorage.getItem('matchTagger.localMode')==='1'; }catch(e){ return false; } };
@@ -3427,11 +3442,11 @@ function parseHash(){ let h=''; try{ h=(location.hash||'').slice(1); }catch(e){}
   if(/^(home|matches|players|team|new|calendar|tactics|portal|meetings|presentations|studio)$/.test(h)) return [h,null];
   const w=h.match(/^week(?:-(\d{4}-W\d{2}))?$/); if(w) return ['week',w[1]||null];
   const tr=h.match(/^training-(\d{4}-\d{2}-\d{2})$/); if(tr) return ['training',tr[1]];
-  const k=h.match(/^(match|report|player|fixture|tactics|entry|meetings|studio|presentations)-([A-Za-z0-9]+)$/); return k?[k[1],k[2]]:['calendar',null]; }
+  const k=h.match(/^(match|report|player|fixture|tactics|entry|meetings|studio|presentations)-([A-Za-z0-9]+)$/); return k?[k[1],k[2]]:['home',null]; }
 const navKey=v=>({entry:'matches',report:'matches',match:'matches',player:'players',new:'calendar',fixture:'calendar',training:'calendar'}[v]||v);
 function go(v,arg){
   if(typeof plUi!=='undefined'&&(plUi.daySel||plUi.addMatch)){ plUi.daySel=null; plUi.addMatch=null; renderDayModal(); renderAddMatch(); }
-  if(!VIEWS.includes(v)) v='calendar';
+  if(!VIEWS.includes(v)) v='home';
   if(v==='fixture'&&!(arg&&store[arg])){ v='calendar'; arg=null; }
   if(v==='entry'&&!(arg&&store[arg])){ v='matches'; arg=null; }
   if(v==='training'&&!(arg&&/^\d{4}-\d{2}-\d{2}$/.test(arg))){ v='calendar'; arg=null; }
@@ -3449,13 +3464,79 @@ function go(v,arg){
   view=v; viewArg=arg;
   if(v==='match'){ if(arg!==M.id) openMatch(arg); else if(!videoFile&&sessionFiles[M.id]) loadVideo(sessionFiles[M.id]); }
   document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='view-'+v);
-  document.querySelectorAll('[data-nav]').forEach(b=>b.setAttribute('aria-current',b.dataset.nav===navKey(v)?'page':'false'));
-  { const dd=document.getElementById('navVideo'), inV=VIDEO_VIEWS.includes(navKey(v)); if(dd) dd.setAttribute('aria-current',inV?'page':'false'); if(inV) sideGrp(true); sideOpen(false); }
+  if(ui.tileEdit&&v!=='home') ui.tileEdit=false;
+  renderSideNav(); { const inV=VIDEO_VIEWS.includes(navKey(v)); if(inV) sideGrp(true); sideOpen(false); }
   const tok=v+(arg?'-'+arg:''); if(!ui.hashFrozen){ try{ if(location.hash.slice(1)!==tok){ ui.hashLock=tok; location.hash=tok; } }catch(e){} }
   if(v==='match') renderAll(); else renderView();
   try{ window.scrollTo(0,0); }catch(e){}
 }
 window.addEventListener('hashchange',()=>{ let h=''; try{ h=location.hash.slice(1); }catch(e){} if(ui.hashLock===h){ ui.hashLock=null; return; } const [v,a]=parseHash(); if(v!==view||a!==viewArg) go(v,a); });
+
+/* ---- the left menu is built from settings.nav, so its order (and what is shown) can be changed ---- */
+const NAV_IC={"calendar": "<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15\" rx=\"2\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/>", "week": "<rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"2\"/><path d=\"M9 4.5v15M15 4.5v15\"/>", "matches": "<path d=\"M5 19V11M10 19V6M15 19v-5M20 19V9\"/>", "studio": "<path d=\"M4 20l4-1 10-10-3-3L5 16z\"/><path d=\"M13 7l3 3\"/>", "presentations": "<rect x=\"3.5\" y=\"4\" width=\"17\" height=\"11\" rx=\"1.5\"/><path d=\"M12 15v5M8 20h8\"/>", "portal": "<circle cx=\"9\" cy=\"9\" r=\"3\"/><path d=\"M3.5 19c.8-3 2.9-4.5 5.5-4.5s4.7 1.5 5.5 4.5\"/><circle cx=\"17\" cy=\"8\" r=\"2.3\"/><path d=\"M16 13.2c2.3-.3 4 .9 4.6 3.3\"/>", "team": "<path d=\"M12 3l7 3v5c0 4.5-3 7.8-7 10-4-2.2-7-5.5-7-10V6z\"/>", "players": "<circle cx=\"12\" cy=\"8\" r=\"3.5\"/><path d=\"M5 20c1-4 3.6-6 7-6s6 2 7 6\"/>", "tactics": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M12 4v16\"/><circle cx=\"12\" cy=\"12\" r=\"2.6\"/>", "meetings": "<path d=\"M4 5h16v11H9l-5 4z\"/><path d=\"M8 9h8M8 12h5\"/>", "home": "<path d=\"M4 11l8-7 8 7v9h-5v-6H9v6H4z\"/>", "video": "<rect x=\"3\" y=\"5.5\" width=\"18\" height=\"13\" rx=\"2.5\"/><path d=\"M10.5 9.5v5l4.2-2.5z\" fill=\"currentColor\" stroke=\"none\"/>", "new": "<path d=\"M12 5v14M5 12h14\"/>"};
+const NAV_DEF={home:['Overview','Overview'],calendar:['Calendar','Calendar'],week:['Week','Week planner'],matches:['Analyses','Analyses'],studio:['Video editor','Video editor'],presentations:['Presentations','Presentations'],portal:['Portal','Player portal'],team:['Team','Team'],players:['Players','Players'],tactics:['Tactics','Tactics board'],meetings:['Meetings','Meetings'],video:['Video','Video']};
+const NAV_DEFAULT={top:['home','calendar','week','video','players','tactics','meetings'],video:['matches','studio','presentations','portal','team']};
+const navSvg=(k,cls)=>`<svg class="${cls||'si'}" viewBox="0 0 24 24" aria-hidden="true">${NAV_IC[k]||''}</svg>`;
+function navCfg(){ const c=(settings&&settings.nav)||{}, fix=(list,def)=>{ const out=(Array.isArray(list)?list:[]).filter((k,i,a)=>def.includes(k)&&a.indexOf(k)===i); def.forEach(k=>{ if(!out.includes(k)) out.push(k); }); return out; };
+  return {top:fix(c.top,NAV_DEFAULT.top),video:fix(c.video,NAV_DEFAULT.video),hidden:(Array.isArray(c.hidden)?c.hidden:[]).filter(k=>NAV_DEF[k])}; }
+function navSave(c){ settings.nav=c; saveSettings(); renderSideNav(); }
+function renderSideNav(){ const el=document.getElementById('sideLinks'); if(!el) return; const c=navCfg(), hid=new Set(c.hidden);
+  const open=(()=>{ try{ return localStorage.getItem('matchTagger.navVideo')!=='0'; }catch(e){ return true; } })()||VIDEO_VIEWS.includes(navKey(view));
+  if(ui.navEdit){
+    const row=(k,list,i,n,inner)=>`<div class="se-row${hid.has(k)?' off':''}" draggable="true" data-sek="${k}" data-sel="${list}"><span class="se-grip" aria-hidden="true">⋮⋮</span>${navSvg(k)}<span class="se-l">${NAV_DEF[k][0]}</span>
+      <button class="se-b" data-semv="${k}" data-sel="${list}" data-d="-1" ${i===0?'disabled':''} aria-label="Move ${NAV_DEF[k][0]} up">↑</button><button class="se-b" data-semv="${k}" data-sel="${list}" data-d="1" ${i===n-1?'disabled':''} aria-label="Move ${NAV_DEF[k][0]} down">↓</button>
+      <button class="se-b se-eye" data-sehide="${k}" aria-pressed="${!hid.has(k)}" title="${hid.has(k)?'Show in the menu':'Hide from the menu'}" aria-label="${hid.has(k)?'Show':'Hide'} ${NAV_DEF[k][0]}">${hid.has(k)?'<svg viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A9.9 9.9 0 0 1 12 6c5 0 8.5 4 9.5 6-.4.9-1.3 2.2-2.6 3.4M6.4 7.5C4.6 8.8 3.3 10.6 2.5 12c1 2 4.5 6 9.5 6 1.6 0 3-.4 4.3-1"/></svg>':'<svg viewBox="0 0 24 24"><path d="M2.5 12C3.5 10 7 6 12 6s8.5 4 9.5 6c-1 2-4.5 6-9.5 6s-8.5-4-9.5-6z"/><circle cx="12" cy="12" r="2.8"/></svg>'}</button></div>${inner||''}`;
+    el.innerHTML=`<div class="se-head"><b>Arrange the menu</b><span class="hint">Drag, or use the arrows. The eye shows or hides a page.</span></div>`+c.top.map((k,i)=>row(k,'top',i,c.top.length,k==='video'?`<div class="se-sub">${c.video.map((v,j)=>row(v,'video',j,c.video.length)).join('')}</div>`:'')).join('')
+      +`<div class="se-foot"><button class="btn sm ghost" data-sereset>Reset</button><button class="btn sm primary" data-navedit>Done</button></div>`;
+    return; }
+  const item=k=>hid.has(k)?'':`<button data-go="${k}" data-nav="${k}" title="${NAV_DEF[k][1]}">${navSvg(k)}<span>${NAV_DEF[k][0]}</span></button>`;
+  el.innerHTML=c.top.map(k=>{ if(k!=='video') return item(k); if(hid.has('video')) return ''; const sub=c.video.map(item).join(''); if(!sub) return '';
+      return `<button class="side-grp" id="navVideo" data-sidegrp aria-expanded="${open}" aria-controls="navVideoItems" title="Video">${navSvg('video')}<span>Video</span><svg class="side-car" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></button><div class="side-sub" id="navVideoItems"${open?'':' hidden'}>${sub}</div>`; }).join('');
+  navMark(); }
+function navMark(){ const v=view; document.querySelectorAll('[data-nav]').forEach(b=>b.setAttribute('aria-current',b.dataset.nav===navKey(v)?'page':'false'));
+  const dd=document.getElementById('navVideo'); if(dd) dd.setAttribute('aria-current',VIDEO_VIEWS.includes(navKey(v))?'page':'false'); }
+function navMove(k,list,to){ const c=navCfg(), a=c[list], i=a.indexOf(k); if(i<0) return; a.splice(i,1); a.splice(Math.max(0,Math.min(a.length,to)),0,k); navSave(c); }
+document.addEventListener('click',e=>{ const g=s=>e.target.closest&&e.target.closest(s); let b;
+  if(g('[data-navedit]')){ ui.navEdit=!ui.navEdit; if(ui.navEdit&&document.body.classList.contains('side-mini')) sideMini(false); document.body.classList.toggle('side-edit',!!ui.navEdit); renderSideNav(); return; }
+  if(!ui.navEdit) return;
+  if(b=g('[data-semv]')){ const c=navCfg(), list=b.dataset.sel, i=c[list].indexOf(b.dataset.semv); navMove(b.dataset.semv,list,i+ +b.dataset.d); const n=document.querySelector(`[data-semv="${b.dataset.semv}"][data-d="${b.dataset.d}"]`); if(n&&!n.disabled) n.focus(); return; }
+  if(b=g('[data-sehide]')){ const c=navCfg(), k=b.dataset.sehide, h=new Set(c.hidden); if(h.has(k)) h.delete(k); else h.add(k); c.hidden=[...h]; navSave(c); return; }
+  if(g('[data-sereset]')){ navSave({top:NAV_DEFAULT.top.slice(),video:NAV_DEFAULT.video.slice(),hidden:[]}); toast('Menu back to the standard order.'); return; } });
+let seDrag=null;
+document.addEventListener('dragstart',e=>{ const r=e.target.closest&&e.target.closest('.se-row'); if(!r) return; e.stopPropagation(); seDrag={k:r.dataset.sek,list:r.dataset.sel}; e.dataTransfer.effectAllowed='move'; try{ e.dataTransfer.setData('text/plain',seDrag.k); }catch(err){} r.classList.add('dragging'); });
+document.addEventListener('dragover',e=>{ if(!seDrag) return; const r=e.target.closest&&e.target.closest('.se-row'); document.querySelectorAll('.se-row.drop-b,.se-row.drop-a').forEach(x=>x.classList.remove('drop-b','drop-a')); if(!r||r.dataset.sel!==seDrag.list) return; e.preventDefault(); const bx=r.getBoundingClientRect(); r.classList.add(e.clientY<bx.top+bx.height/2?'drop-b':'drop-a'); });
+document.addEventListener('drop',e=>{ if(!seDrag) return; const r=e.target.closest&&e.target.closest('.se-row'); const d=seDrag; seDrag=null; if(!r||r.dataset.sel!==d.list||r.dataset.sek===d.k) return renderSideNav(); e.preventDefault();
+  const c=navCfg(), a=c[d.list].filter(x=>x!==d.k), bx=r.getBoundingClientRect(), at=a.indexOf(r.dataset.sek)+(e.clientY<bx.top+bx.height/2?0:1); a.splice(at,0,d.k); c[d.list]=a; navSave(c); });
+document.addEventListener('dragend',()=>{ if(seDrag){ seDrag=null; renderSideNav(); } });
+
+/* ---- overview tiles: which ones, their order, title and text are yours (settings.homeTiles) ---- */
+const TILE_DEF={new:['New match','Set up the opponent and lineup, then tag the video.'],matches:['Analyses','Open a match to keep tagging, or read a past report.'],players:['Players','Stats and clips per player, across every match.'],team:['Team','Results, goals by period and team trends.'],
+  calendar:['Calendar','Trainings, matches and the month at a glance.'],week:['Week planner','Plan this week’s sessions and make the slides.'],studio:['Video editor','Draw on clips: arrows, players, formations.'],presentations:['Presentations','Build a deck with clips and present full screen.'],
+  portal:['Player portal','Share clips and answer the players.'],tactics:['Tactics','Set up the tactics board.'],meetings:['Meetings','Notes and action points from meetings.']};
+const TILE_DEFAULT=[{k:'new',hl:true},{k:'matches'},{k:'players'},{k:'team'}];
+const tilesCfg=()=>{ const t=(settings&&Array.isArray(settings.homeTiles))?settings.homeTiles.filter(x=>x&&TILE_DEF[x.k]):null; return t&&t.length?t:pzClone(TILE_DEFAULT); };
+const tileIcon=k=>k==='new'?IC.plus:k==='matches'?IC.film:k==='players'?IC.people:k==='team'?IC.shield:navSvg(k,'');
+function tilesHtml(){ const t=tilesCfg(), ed=!!ui.tileEdit, n=Math.max(1,Math.min(4,t.length+(ed?1:0)));
+  const used=new Set(t.map(x=>x.k)), free=Object.keys(TILE_DEF).filter(k=>!used.has(k));
+  return `<div class="tiles${ed?' editing':''}" style="--tcols:${n}"><button class="tiles-edit" data-tileedit>${ed?'Done':'Edit tiles'}</button>
+    ${t.map((x,i)=>{ const title=x.t||TILE_DEF[x.k][0], text=x.d!=null?x.d:TILE_DEF[x.k][1];
+      return ed?`<div class="tile${x.hl?' primary':''}"><span class="ic">${tileIcon(x.k)}</span><input class="tile-t" data-tilet="${i}" value="${esc(title)}" aria-label="Tile title" maxlength="30"><textarea class="tile-d" data-tiled="${i}" rows="2" aria-label="Tile text" maxlength="90">${esc(text)}</textarea>
+        <span class="tile-tools"><button data-tilemv="${i}" data-d="-1" ${i===0?'disabled':''} aria-label="Move left">←</button><button data-tilemv="${i}" data-d="1" ${i===t.length-1?'disabled':''} aria-label="Move right">→</button><button data-tilehl="${i}" aria-pressed="${!!x.hl}" title="Highlight this tile">★</button><button data-tilerm="${i}" ${t.length<2?'disabled':''} aria-label="Remove tile">×</button></span><span class="tile-go">Opens ${esc(TILE_DEF[x.k][0])}</span></div>`
+        :`<button class="tile${x.hl?' primary':''}" data-go="${x.k}"><span class="ic">${tileIcon(x.k)}</span><strong>${esc(title)}</strong><span>${esc(text)}</span></button>`; }).join('')}
+    ${ed?`<div class="tile tile-add"><strong>Add a tile</strong>${free.length?`<select id="tileAdd" aria-label="Page for the new tile"><option value="">Choose a page…</option>${free.map(k=>`<option value="${k}">${TILE_DEF[k][0]}</option>`).join('')}</select>`:'<span>All pages already have a tile.</span>'}<button class="linkbtn" data-tilereset>Back to the standard tiles</button></div>`:''}</div>`; }
+function tilesSave(t){ settings.homeTiles=t; saveSettings(); }
+function tilesRepaint(){ const el=document.querySelector('#view-home .tiles'); if(el) el.outerHTML=tilesHtml(); }
+document.addEventListener('click',e=>{ if(view!=='home') return; const g=s=>e.target.closest&&e.target.closest(s); let b;
+  if(g('[data-tileedit]')){ ui.tileEdit=!ui.tileEdit; tilesRepaint(); return; }
+  if(!ui.tileEdit) return; const t=tilesCfg();
+  if(b=g('[data-tilemv]')){ const i=+b.dataset.tilemv, j=i+ +b.dataset.d; [t[i],t[j]]=[t[j],t[i]]; tilesSave(t); tilesRepaint(); return; }
+  if(b=g('[data-tilehl]')){ const i=+b.dataset.tilehl; t[i].hl=!t[i].hl; tilesSave(t); tilesRepaint(); return; }
+  if(b=g('[data-tilerm]')){ t.splice(+b.dataset.tilerm,1); tilesSave(t); tilesRepaint(); return; }
+  if(g('[data-tilereset]')){ tilesSave(pzClone(TILE_DEFAULT)); tilesRepaint(); return; } });
+document.addEventListener('change',e=>{ if(view!=='home'||e.target.id!=='tileAdd'||!e.target.value) return; const t=tilesCfg(); t.push({k:e.target.value}); tilesSave(t); tilesRepaint(); });
+document.addEventListener('input',e=>{ if(view!=='home') return; const x=e.target; if(x.dataset.tilet==null&&x.dataset.tiled==null) return; const t=tilesCfg(), i=+(x.dataset.tilet!=null?x.dataset.tilet:x.dataset.tiled);
+  if(x.dataset.tilet!=null) t[i].t=x.value.trim()&&x.value.trim()!==TILE_DEF[t[i].k][0]?x.value:undefined; else t[i].d=x.value!==TILE_DEF[t[i].k][1]?x.value:undefined; tilesSave(t); });
+
 /* ---- left menu: Video group, narrow mode, drawer on small screens ---- */
 const VIDEO_VIEWS=['matches','studio','presentations','portal','team'];
 function sideGrp(open){ const b=document.getElementById('navVideo'), sub=document.getElementById('navVideoItems'); if(!b||!sub) return; b.setAttribute('aria-expanded',open?'true':'false'); sub.hidden=!open; }
@@ -3516,12 +3597,7 @@ function renderHome(){
         <div class="formrow"><span class="eyebrow">Form</span>${form.length?form.map(m=>`<button class="res ${result(m)}" data-go="report" data-arg="${m.id}" title="${esc(vsLabel(m)+' '+finalScore(m))}">${result(m)}</button>`).join(''):'<span class="hero-muted">No results yet</span>'}</div>
       </div>${lastCard}</div></div>
     <div class="wrap">
-      <div class="tiles">
-        <button class="tile primary" data-go="new"><span class="ic">${IC.plus}</span><strong>New match</strong><span>Set up the opponent and lineup, then tag the video.</span></button>
-        <button class="tile" data-go="matches"><span class="ic">${IC.film}</span><strong>Analyses</strong><span>Open a match to keep tagging, or read a past report.</span></button>
-        <button class="tile" data-go="players"><span class="ic">${IC.people}</span><strong>Players</strong><span>Stats and clips per player, across every match.</span></button>
-        <button class="tile" data-go="team"><span class="ic">${IC.shield}</span><strong>Team</strong><span>Results, goals by period and team trends.</span></button>
-      </div>
+      ${tilesHtml()}
       <div class="home-grid">
         <section class="card"><div class="card-head"><h2>Latest matches</h2><span style="display:flex;gap:14px"><button class="linkbtn" data-openbackup>Open backup</button><button class="linkbtn" data-go="matches">All analyses</button></span></div>
           ${recent.length?`<div class="mlist">${recent.map(m=>matchRow(m,{primaryOpen:true})).join('')}</div>`:'<p class="hint">No matches yet. Start with New match.</p>'}</section>
@@ -7134,7 +7210,7 @@ document.addEventListener('keydown',e=>{
     tbSetItem((it,b)=>{ tbMoveItem(it,JSON.parse(JSON.stringify(it)),dx,dy,b); }); return; }
   const tool=TB_TOOLS.find(x=>x[2].toLowerCase()===k); if(tool&&t.closest&&!t.closest('.sheet')){ tbUi.tool=tool[0]; if(tool[0]!=='move') tbUi.sel=null; renderTactics(); }
 });
-tbLoad(); mgLoad(); pzLoad();
+tbLoad(); mgLoad(); pzLoad(); renderSideNav();
 
 
 /* ---------- Folder settings & start screen ---------- */

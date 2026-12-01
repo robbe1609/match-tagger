@@ -132,6 +132,13 @@ For a match you didn't film and didn't tag live, type in what happened.
 - The match then counts everywhere: score, report, minutes, goals and assists, the players chart and the 50% line. **Edit match data** on the report or match page opens it again.
 - A match that was tagged on video keeps its data from the tagger and can't be entered by hand.
 
+## Overview and menu
+
+- **Landing page:** the site opens on the **Overview**. The Match Tagger logo at the top of the menu also takes you there.
+- **Arrange the menu:** click the sliders button at the bottom of the left menu. Drag the pages into the order you want, or use the arrows. The eye hides or shows a page. The pages under **Video** can be reordered within Video. **Reset** brings back the standard menu and **Done** closes it.
+- **Overview tiles:** click **Edit tiles** above the tiles. You can rename a tile and change its text, move it left or right, give it the blue highlight (★), remove it (×) or add a tile for any page. **Reset** brings back the standard four.
+- The menu and the tiles are saved online, so they look the same on every computer and phone you sign in on.
+
 ## Match types
 
 Every match is a **Competition**, **Cup** or **Friendly** match. Pick it in the **Match type** dropdown when you add a match (calendar **+ Match** or **New match**), on the match page (**Edit match**) or in the tagger under **Setup**. Existing matches count as Competition.
