@@ -1716,6 +1716,95 @@ body.tb-dragging,body.tb-dragging *{cursor:grabbing!important;user-select:none!i
   .pch-ticks span:nth-child(even){display:none}
   .pch-avglbl{font-size:11px}
 }
+/* Recruitment */
+.rc-page .f{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:600;color:var(--muted)}
+.rc-page .f select,.rc-page .f input,.rc-page .f textarea,.rc-filters input,.rc-filters select,.rc-cmp-top select,.rc-as select{border:1px solid var(--line);background:var(--surface-2);border-radius:7px;padding:6px 8px;font-size:14px;font-weight:400;color:var(--ink);min-width:0}
+.rc-page .f textarea{resize:vertical;font:inherit;font-size:14px}
+.rc-upbtn{cursor:pointer}
+.rc-scope{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.rc-chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding-bottom:7px}.rc-chk small{color:var(--muted);font-weight:400}
+.rc-tabs{align-self:flex-start;flex-wrap:wrap}.rc-tabs button{padding:7px 14px;font-size:14px}
+.rc-filters{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.rc-filters input[type=search]{min-width:200px;flex:1;max-width:320px}
+.rc-grp button{min-width:38px}
+.rc-drop{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:48px 20px;border:2px dashed var(--line);border-radius:16px;background:var(--surface);cursor:pointer;color:var(--muted)}
+.rc-drop b{font-family:var(--f-display);font-size:24px;color:var(--ink);letter-spacing:.02em}.rc-drop span{max-width:520px}
+.rc-drop:hover,body.rc-dragging .rc-drop{border-color:var(--accent);background:var(--accent-soft)}
+body.rc-dragging #view-recruit .rc-page{outline:3px dashed var(--accent);outline-offset:6px;border-radius:12px}
+.rc-up-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;max-height:260px;overflow:auto;font-size:13px}
+.rc-up-l li{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.rc-up-l li span:not(.i){color:var(--muted)}
+.rc-up-l .i{width:18px;flex:none;text-align:center;font-weight:700}.rc-up-l .st-ok .i{color:var(--res-w)}.rc-up-l .st-err .i,.rc-up-l .st-err span{color:var(--against)}.rc-up-l .st-busy .i{color:var(--accent)}
+.rc-how h2{font-family:var(--f-display);font-size:22px;margin:0}.rc-how ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px;max-width:920px}
+.rc-tbl{max-height:72vh;overflow:auto}
+.rc-tbl table{font-size:13px}.rc-tbl th button{background:none;border:0;padding:0;font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit;cursor:pointer;white-space:nowrap}
+.rc-tbl th{z-index:1}.rc-tbl td.name,.rc-tbl th.name{position:sticky;left:0;background:var(--surface);z-index:1}.rc-tbl th.name{z-index:2;background:var(--surface-2)}
+.rc-tbl tbody tr{cursor:pointer}.rc-tbl tbody tr:hover td.name{background:var(--surface-2)}
+.rc-pl{background:none;border:0;padding:0;text-align:left;display:flex;flex-direction:column;line-height:1.2;max-width:230px}.rc-pl b{overflow:hidden;text-overflow:ellipsis}.rc-pl small{color:var(--muted);font-size:11.5px;overflow:hidden;text-overflow:ellipsis}
+.rc-score{font-weight:700}
+.rc-star{background:none;border:0;font-size:17px;color:var(--muted);padding:0 2px;line-height:1}.rc-star.on{color:var(--goal)}
+.rc-sl h3{font-family:var(--f-display);font-size:20px;margin:4px 0 8px;letter-spacing:.02em}.rc-sl h3 span{color:var(--muted);font-size:16px}
+.rc-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.rc-card{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.rc-card:hover{border-color:var(--muted)}
+.rc-card-top{display:flex;justify-content:space-between;gap:8px}.rc-stars-s{color:var(--goal);letter-spacing:1px}
+.rc-card-n{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted);align-items:center}.rc-card-n b{color:var(--ink);font-size:15px}
+.rc-sc{border-radius:6px;padding:1px 7px;font-size:13px}.rc-sc b{color:var(--ink)}
+.rc-note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:6px}
+.rc-both{font-size:11px;font-weight:700;color:var(--res-w);border:1px solid currentColor;border-radius:999px;padding:0 6px;margin-left:4px}
+.rc-compin{border:1px solid var(--line);background:var(--surface-2);border-radius:6px;padding:3px 6px;width:90px;font-size:13px}
+.rc-ract{display:flex;gap:4px;justify-content:flex-end;align-items:center}
+.rc-back{margin-bottom:-6px}
+.rc-hero{flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:stretch;gap:16px}
+.rc-hero h1{font-family:var(--f-display);font-weight:700;font-size:44px;line-height:1;margin:4px 0 2px;letter-spacing:.01em}
+.rc-hero-main{display:flex;flex-direction:column;gap:8px;min-width:0;flex:1}
+.rc-kpis{display:flex;flex-wrap:wrap;gap:6px 22px}.rc-kpis span{display:flex;flex-direction:column;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600}.rc-kpis b{font-family:var(--f-display);font-size:30px;color:var(--ink);line-height:1;letter-spacing:0}
+.rc-ctx{margin:0;font-size:13.5px;color:var(--muted)}.rc-ctx b{color:var(--ink)}
+.rc-rel{font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 8px;margin-right:6px;border:1px solid currentColor}.rc-rel.low{color:var(--against)}.rc-rel.mid{color:var(--warn)}.rc-rel.high{color:var(--res-w)}
+.rc-as{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted)}
+.rc-hero-score{min-width:150px;border-radius:14px;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
+.rc-hero-score b{font-family:var(--f-display);font-size:64px;line-height:1}.rc-hero-score span{font-weight:700}.rc-hero-score small{color:var(--muted);font-size:12px;max-width:130px}
+.rc-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.rc-pizza,.rc-radar{width:100%;max-width:520px;margin:0 auto;display:block;overflow:visible}
+.rc-pz-bg{fill:var(--surface-2)}.rc-pz-ring{fill:none;stroke:var(--line);stroke-width:1}.rc-pz-ring.mid{stroke-dasharray:3 3;stroke:var(--muted)}
+.rc-pz-v{font:700 12px var(--f-body);fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.35);stroke-width:2px}
+.rc-pz-v.lo{fill:var(--ink);stroke:none}.rc-pz-l{font:600 11px var(--f-body);fill:var(--ink)}.rc-pz-n{font-weight:400;fill:var(--muted)}
+.rc-legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:12.5px;color:var(--muted)}.rc-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.rc-rec{display:grid;grid-template-columns:1.3fr .8fr 1fr;gap:10px;align-items:end}
+.rc-stars{display:flex}.rc-stars button{background:none;border:0;font-size:22px;padding:0 2px;color:var(--muted);line-height:1.2}.rc-stars button[aria-pressed="true"]{color:var(--goal)}
+.rc-cats{display:flex;flex-direction:column;gap:6px}
+.rc-cat{display:grid;grid-template-columns:96px 1fr 30px;gap:8px;align-items:center;font-size:13px}
+.rc-cat i,.rc-zb i,.rc-mr .rc-bar{height:8px;border-radius:4px;background:var(--surface-2);position:relative;overflow:hidden;display:block}
+.rc-cat i::after,.rc-zb i::after,.rc-mr .rc-bar i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--c,var(--accent));border-radius:4px}
+.rc-cat b{text-align:right;font-variant-numeric:tabular-nums}
+.rc-heat{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
+.rc-heat svg{width:min(260px,100%);border-radius:8px;flex:none}
+.rc-hp{fill:#123A2A}.rc-hl{stroke:rgba(255,255,255,.55);stroke-width:.45}.rc-avg{fill:#fff;stroke:#111;stroke-width:.8}
+.rc-zones{display:flex;flex-direction:column;gap:7px;min-width:220px;flex:1;max-width:380px}
+.rc-zb{display:grid;grid-template-columns:96px 1fr 40px;gap:8px;align-items:center;font-size:13px}.rc-zb i{--c:#FF6A2B}.rc-zb b{text-align:right}
+.rc-zb:nth-of-type(4){margin-top:8px}
+.rc-mt{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px 22px}
+.rc-mt-c h3{font-family:var(--f-display);font-size:17px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px;padding-left:8px;border-left:4px solid var(--c)}
+.rc-mr{display:grid;grid-template-columns:minmax(0,1fr) 50px 44px 70px 26px;gap:8px;align-items:center;font-size:13px;padding:3px 0;border-bottom:1px solid var(--line)}
+.rc-mr .l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rc-mr .l small{color:var(--muted)}
+.rc-mr b,.rc-mr .avg,.rc-mr .p{text-align:right;font-variant-numeric:tabular-nums}.rc-mr .avg{color:var(--muted)}.rc-mr .p{font-weight:700}
+.rc-mr .rc-bar{display:block}.rc-mr .rc-bar i{position:absolute;inset:0;display:block}
+.rc-res{display:inline-block;width:18px;text-align:center;border-radius:4px;color:#fff;font-weight:700;font-size:11px}.rc-res.W{background:var(--res-w)}.rc-res.D{background:var(--res-d)}.rc-res.L{background:var(--res-l)}
+.rc-sim{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.rc-simc{display:flex;gap:10px;align-items:center;text-align:left;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.rc-simc:hover{border-color:var(--muted)}
+.rc-simc>span:nth-child(2){display:flex;flex-direction:column;min-width:0;flex:1}.rc-simc small{color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc-simp{font-family:var(--f-display);font-weight:700;font-size:20px;color:var(--accent);min-width:46px}
+.rc-cmp-top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.rc-cmp-top .x{background:none;border:0;color:var(--muted);font-size:16px;padding:0 0 0 4px}
+.rc-cmp-k{display:flex;flex-direction:column;gap:10px}.rc-cmp-k>div{display:flex;flex-direction:column;gap:3px;border-left:4px solid var(--c);padding:4px 0 4px 10px;font-size:13.5px;align-items:flex-start}
+.rc-cmpt{table-layout:fixed;min-width:560px}.rc-cmpt th{white-space:normal;line-height:1.2}.rc-cmpt th.name,.rc-cmpt td.name{width:30%}.rc-cmpt td.name{white-space:normal}.rc-cmpt td small{color:var(--muted);margin-left:2px}.rc-best{font-weight:700;box-shadow:inset 0 0 0 2px var(--res-w)}
+.rc-cath td{text-align:left;font-family:var(--f-display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--surface-2)}
+@media (max-width:900px){
+  .rc-grid{grid-template-columns:1fr}
+  .rc-hero h1{font-size:34px}.rc-hero-score{min-width:0;width:100%;flex-direction:row;gap:12px}.rc-hero-score b{font-size:44px}
+  .rc-rec{grid-template-columns:1fr 1fr}.rc-rec>div{grid-column:1/-1}
+  .rc-mt{grid-template-columns:1fr}
+  .rc-pz-l{font-size:14px}.rc-pz-v{font-size:14px}
+  .rc-scope{padding:10px}.rc-scope .f{flex:1 1 130px}
+}
 </style>
 </head>
 <body>
@@ -1744,6 +1833,7 @@ body.tb-dragging,body.tb-dragging *{cursor:grabbing!important;user-select:none!i
 <section class="view" id="view-player" hidden></section>
 <section class="view" id="view-tactics" hidden></section>
 <section class="view" id="view-meetings" hidden></section>
+<section class="view" id="view-recruit" hidden></section>
 <section class="view" id="view-studio" hidden></section>
 <section class="view" id="view-presentations" hidden></section>
 <section class="view" id="view-entry" hidden></section>
@@ -1848,6 +1938,7 @@ body.tb-dragging,body.tb-dragging *{cursor:grabbing!important;user-select:none!i
 <script src="folder.js"></script>
 <script src="cloud.js"></script>
 <script src="planner-engine.js"></script>
+<script src="recruit-engine.js"></script>
 <script>var FSX=(function(){ var b=''; try{ b=localStorage.getItem('matchTagger.backend')||''; }catch(e){} return b==='cloud'?CLOUD:FOLDER; })();</script>
 <script>
 /* Lossless MP4/MOV clip cutter: copies original video + audio samples into a new MP4 (no re-encoding). */
@@ -2158,7 +2249,7 @@ async function connectDb(){
     col=true; lastSync=Date.now(); linkAll(); if(view==='match') renderLiveBar();
     if(changedCurrent){ if(store[M.id]) M=store[M.id]; renderAll(); } else renderDrawer();
     lsSave(); setSync('cloud'); flush();
-    refreshVideos(); plSync(); tbSync(); mgSync(); pzSync(); phSync(); renderSideNav(); if(syncLinkedNames()&&view!=='match') renderView(); if(view==='portal'){ po.players=null; po.err=''; setTimeout(()=>poLoad(true),300); }
+    refreshVideos(); plSync(); tbSync(); mgSync(); pzSync(); phSync(); setTimeout(rcSync,1200); renderSideNav(); if(syncLinkedNames()&&view!=='match') renderView(); if(view==='portal'){ po.players=null; po.err=''; setTimeout(()=>poLoad(true),300); }
   }catch(e){ console.error(e); if(e&&e.name==='AuthError'){ authLost(); return; } setSync('error'); toast(FSX.kind==='cloud'?'Could not reach your online storage. Your work is kept in this browser and saved online as soon as the connection is back.':'Could not open your Match Tagger folder. Your work is kept in this browser. Click the status at the top to reconnect.'); clearTimeout(ui.retryT); if(FSX.kind==='cloud') ui.retryT=setTimeout(connectDb,20000); }
 }
 const localMode=()=>{ try{ return localStorage.getItem('matchTagger.localMode')==='1'; }catch(e){ return false; } };
@@ -3437,12 +3528,12 @@ function matchMin(t){ const c=matchClock(t); return c.phase==='pre'?null:c.secs/
 /* ---------- Router ---------- */
 let view='home', viewArg=null;
 const sessionFiles={};
-const VIEWS=['home','calendar','week','fixture','training','tactics','meetings','studio','presentations','entry','portal','matches','report','players','player','team','new','match'];
+const VIEWS=['home','recruit','calendar','week','fixture','training','tactics','meetings','studio','presentations','entry','portal','matches','report','players','player','team','new','match'];
 function parseHash(){ let h=''; try{ h=(location.hash||'').slice(1); }catch(e){}
-  if(/^(home|matches|players|team|new|calendar|tactics|portal|meetings|presentations|studio)$/.test(h)) return [h,null];
+  if(/^(home|matches|players|team|new|calendar|tactics|portal|meetings|presentations|studio|recruit)$/.test(h)) return [h,null];
   const w=h.match(/^week(?:-(\d{4}-W\d{2}))?$/); if(w) return ['week',w[1]||null];
   const tr=h.match(/^training-(\d{4}-\d{2}-\d{2})$/); if(tr) return ['training',tr[1]];
-  const k=h.match(/^(match|report|player|fixture|tactics|entry|meetings|studio|presentations)-([A-Za-z0-9]+)$/); return k?[k[1],k[2]]:['home',null]; }
+  const k=h.match(/^(match|report|player|fixture|tactics|entry|meetings|studio|presentations|recruit)-([A-Za-z0-9]+)$/); return k?[k[1],k[2]]:['home',null]; }
 const navKey=v=>({entry:'matches',report:'matches',match:'matches',player:'players',new:'calendar',fixture:'calendar',training:'calendar'}[v]||v);
 function go(v,arg){
   if(typeof plUi!=='undefined'&&(plUi.daySel||plUi.addMatch)){ plUi.daySel=null; plUi.addMatch=null; renderDayModal(); renderAddMatch(); }
@@ -3456,7 +3547,7 @@ function go(v,arg){
   if(v==='tactics'){ if(arg&&tbBoards[arg]){ tbUi.cur=arg; tbStoreLocal(); } arg=tbCur().id; }
   if(v==='portal'&&view!=='portal'&&po.players) setTimeout(()=>poLoad(true),0);   // coming back: pick up new notes, players and replies
   if(view==='tactics'&&(v!=='tactics'||arg!==viewArg)){ tbUi.drag=null; tbUi.rename=false; if(v!=='tactics'||arg!==viewArg) tbUi.sel=null; }
-  if(!['match','report','player','fixture','week','training','tactics','entry','meetings','studio','presentations'].includes(v)) arg=null;
+  if(!['match','report','player','fixture','week','training','tactics','entry','meetings','studio','presentations','recruit'].includes(v)) arg=null;
   if(view==='training'&&(v!=='training'||arg!==viewArg)) plUi.attQ='';
   if(view==='fixture'&&(v!=='fixture'||arg!==viewArg)){ plUi.fxEdit=false; plUi.fxQ=''; ui.fxDel=null; }
   if(view==='match'&&v!=='match'){ V().pause(); stopClips(); ui.tray=null; ui.numBuf=''; }
@@ -3473,9 +3564,9 @@ function go(v,arg){
 window.addEventListener('hashchange',()=>{ let h=''; try{ h=location.hash.slice(1); }catch(e){} if(ui.hashLock===h){ ui.hashLock=null; return; } const [v,a]=parseHash(); if(v!==view||a!==viewArg) go(v,a); });
 
 /* ---- the left menu is built from settings.nav, so its order (and what is shown) can be changed ---- */
-const NAV_IC={"calendar": "<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15\" rx=\"2\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/>", "week": "<rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"2\"/><path d=\"M9 4.5v15M15 4.5v15\"/>", "matches": "<path d=\"M5 19V11M10 19V6M15 19v-5M20 19V9\"/>", "studio": "<path d=\"M4 20l4-1 10-10-3-3L5 16z\"/><path d=\"M13 7l3 3\"/>", "presentations": "<rect x=\"3.5\" y=\"4\" width=\"17\" height=\"11\" rx=\"1.5\"/><path d=\"M12 15v5M8 20h8\"/>", "portal": "<circle cx=\"9\" cy=\"9\" r=\"3\"/><path d=\"M3.5 19c.8-3 2.9-4.5 5.5-4.5s4.7 1.5 5.5 4.5\"/><circle cx=\"17\" cy=\"8\" r=\"2.3\"/><path d=\"M16 13.2c2.3-.3 4 .9 4.6 3.3\"/>", "team": "<path d=\"M12 3l7 3v5c0 4.5-3 7.8-7 10-4-2.2-7-5.5-7-10V6z\"/>", "players": "<circle cx=\"12\" cy=\"8\" r=\"3.5\"/><path d=\"M5 20c1-4 3.6-6 7-6s6 2 7 6\"/>", "tactics": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M12 4v16\"/><circle cx=\"12\" cy=\"12\" r=\"2.6\"/>", "meetings": "<path d=\"M4 5h16v11H9l-5 4z\"/><path d=\"M8 9h8M8 12h5\"/>", "home": "<path d=\"M4 11l8-7 8 7v9h-5v-6H9v6H4z\"/>", "video": "<rect x=\"3\" y=\"5.5\" width=\"18\" height=\"13\" rx=\"2.5\"/><path d=\"M10.5 9.5v5l4.2-2.5z\" fill=\"currentColor\" stroke=\"none\"/>", "new": "<path d=\"M12 5v14M5 12h14\"/>"};
-const NAV_DEF={home:['Overview','Overview'],calendar:['Calendar','Calendar'],week:['Week','Week planner'],matches:['Analyses','Analyses'],studio:['Video editor','Video editor'],presentations:['Presentations','Presentations'],portal:['Portal','Player portal'],team:['Team','Team'],players:['Players','Players'],tactics:['Tactics','Tactics board'],meetings:['Meetings','Meetings'],video:['Video','Video']};
-const NAV_DEFAULT={top:['home','calendar','week','video','players','tactics','meetings'],video:['matches','studio','presentations','portal','team']};
+const NAV_IC={"recruit": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"M15.5 15.5L20.5 20.5\"/><circle cx=\"10.5\" cy=\"9\" r=\"2\"/><path d=\"M7.3 13.8c.7-1.4 1.8-2.1 3.2-2.1s2.5.7 3.2 2.1\"/>", "calendar": "<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15\" rx=\"2\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/>", "week": "<rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"2\"/><path d=\"M9 4.5v15M15 4.5v15\"/>", "matches": "<path d=\"M5 19V11M10 19V6M15 19v-5M20 19V9\"/>", "studio": "<path d=\"M4 20l4-1 10-10-3-3L5 16z\"/><path d=\"M13 7l3 3\"/>", "presentations": "<rect x=\"3.5\" y=\"4\" width=\"17\" height=\"11\" rx=\"1.5\"/><path d=\"M12 15v5M8 20h8\"/>", "portal": "<circle cx=\"9\" cy=\"9\" r=\"3\"/><path d=\"M3.5 19c.8-3 2.9-4.5 5.5-4.5s4.7 1.5 5.5 4.5\"/><circle cx=\"17\" cy=\"8\" r=\"2.3\"/><path d=\"M16 13.2c2.3-.3 4 .9 4.6 3.3\"/>", "team": "<path d=\"M12 3l7 3v5c0 4.5-3 7.8-7 10-4-2.2-7-5.5-7-10V6z\"/>", "players": "<circle cx=\"12\" cy=\"8\" r=\"3.5\"/><path d=\"M5 20c1-4 3.6-6 7-6s6 2 7 6\"/>", "tactics": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M12 4v16\"/><circle cx=\"12\" cy=\"12\" r=\"2.6\"/>", "meetings": "<path d=\"M4 5h16v11H9l-5 4z\"/><path d=\"M8 9h8M8 12h5\"/>", "home": "<path d=\"M4 11l8-7 8 7v9h-5v-6H9v6H4z\"/>", "video": "<rect x=\"3\" y=\"5.5\" width=\"18\" height=\"13\" rx=\"2.5\"/><path d=\"M10.5 9.5v5l4.2-2.5z\" fill=\"currentColor\" stroke=\"none\"/>", "new": "<path d=\"M12 5v14M5 12h14\"/>"};
+const NAV_DEF={home:['Overview','Overview'],calendar:['Calendar','Calendar'],week:['Week','Week planner'],matches:['Analyses','Analyses'],studio:['Video editor','Video editor'],presentations:['Presentations','Presentations'],portal:['Portal','Player portal'],team:['Team','Team'],players:['Players','Players'],tactics:['Tactics','Tactics board'],meetings:['Meetings','Meetings'],recruit:['Recruitment','Recruitment'],video:['Video','Video']};
+const NAV_DEFAULT={top:['home','calendar','week','video','players','recruit','tactics','meetings'],video:['matches','studio','presentations','portal','team']};
 const navSvg=(k,cls)=>`<svg class="${cls||'si'}" viewBox="0 0 24 24" aria-hidden="true">${NAV_IC[k]||''}</svg>`;
 function navCfg(){ const c=(settings&&settings.nav)||{}, fix=(list,def)=>{ const out=(Array.isArray(list)?list:[]).filter((k,i,a)=>def.includes(k)&&a.indexOf(k)===i); def.forEach(k=>{ if(!out.includes(k)) out.push(k); }); return out; };
   return {top:fix(c.top,NAV_DEFAULT.top),video:fix(c.video,NAV_DEFAULT.video),hidden:(Array.isArray(c.hidden)?c.hidden:[]).filter(k=>NAV_DEF[k])}; }
@@ -3512,7 +3603,7 @@ document.addEventListener('dragend',()=>{ if(seDrag){ seDrag=null; renderSideNav
 /* ---- overview tiles: which ones, their order, title and text are yours (settings.homeTiles) ---- */
 const TILE_DEF={new:['New match','Set up the opponent and lineup, then tag the video.'],matches:['Analyses','Open a match to keep tagging, or read a past report.'],players:['Players','Stats and clips per player, across every match.'],team:['Team','Results, goals by period and team trends.'],
   calendar:['Calendar','Trainings, matches and the month at a glance.'],week:['Week planner','Plan this week’s sessions and make the slides.'],studio:['Video editor','Draw on clips: arrows, players, formations.'],presentations:['Presentations','Build a deck with clips and present full screen.'],
-  portal:['Player portal','Share clips and answer the players.'],tactics:['Tactics','Set up the tactics board.'],meetings:['Meetings','Notes and action points from meetings.']};
+  portal:['Player portal','Share clips and answer the players.'],tactics:['Tactics','Set up the tactics board.'],meetings:['Meetings','Notes and action points from meetings.'],recruit:['Recruitment','Benchmark players from SciSports reports against their league.']};
 const TILE_DEFAULT=[{k:'new',hl:true},{k:'matches'},{k:'players'},{k:'team'}];
 const tilesCfg=()=>{ const t=(settings&&Array.isArray(settings.homeTiles))?settings.homeTiles.filter(x=>x&&TILE_DEF[x.k]):null; return t&&t.length?t:pzClone(TILE_DEFAULT); };
 const tileIcon=k=>k==='new'?IC.plus:k==='matches'?IC.film:k==='players'?IC.people:k==='team'?IC.shield:navSvg(k,'');
@@ -3550,7 +3641,7 @@ document.addEventListener('click',e=>{ const g=s=>e.target.closest&&e.target.clo
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.body.classList.contains('side-open')) sideOpen(false); });
 document.body.classList.add('has-side');
 try{ if(localStorage.getItem('matchTagger.sideMini')) document.body.classList.add('side-mini'); if(localStorage.getItem('matchTagger.navVideo')==='0') sideGrp(false); }catch(e){}
-function renderView(){ const f={presentations:renderPresentations,studio:renderStudio,meetings:renderMeetings,portal:renderPortal,entry:renderEntry,tactics:renderTactics,training:renderTraining,calendar:renderCalendar,week:renderWeek,fixture:renderFixture,home:renderHome,matches:renderMatches,report:renderReport,players:renderPlayers,player:renderPlayer,team:renderTeam,new:renderNew}[view]; if(f) f(); }
+function renderView(){ const f={recruit:renderRecruit,presentations:renderPresentations,studio:renderStudio,meetings:renderMeetings,portal:renderPortal,entry:renderEntry,tactics:renderTactics,training:renderTraining,calendar:renderCalendar,week:renderWeek,fixture:renderFixture,home:renderHome,matches:renderMatches,report:renderReport,players:renderPlayers,player:renderPlayer,team:renderTeam,new:renderNew}[view]; if(f) f(); }
 function watchEvent(mid,eid){ const m=store[mid]; const e=m&&m.events.find(x=>x.id===eid); if(!e) return; ui.pendingSeek=e.t-leadOf(e); go('match',mid); if(hasVideo()){ ui.pendingSeek=null; seek(e.t-leadOf(e)); } else toast('Load the video for this match to watch the moment.'); }
 
 const IC={
@@ -6794,6 +6885,402 @@ function tbListHtml(b){ const q=fold(tbUi.q||'').trim().replace(/^#/,''), ss=now
   if(!list.length) return '<p class="hint">No player matches your search.</p>';
   return list.map(s=>`<button class="tb-pl${on.has(s.id)?' on':''}" data-tbadd="sq:${s.id}" title="${on.has(s.id)?'On the board: click to select, drag to move':'Click to add, or drag onto the pitch'}"><span class="tb-disc" style="--c:${b.home};--k:${tbInk(b.home)}">${esc(s.num||'')}</span><span class="nm">${esc(s.name)}${isOther(s,ss)?'<small>other team</small>':''}</span>${on.has(s.id)?'<span class="tb-on">✓</span>':''}</button>`).join(''); }
 function tbMatchOpts(){ return Object.values(store).filter(m=>(m.players||[]).some(p=>p.slot!=null&&p.slot<11)).sort(byDateDesc).slice(0,40); }
+/* ---------- recruitment ----------
+   SciSports player reports (PDF) → one JSON per report in Data/recruit/reports/<id>.json, the original PDF in Data/recruit/pdf/<id>.pdf,
+   shortlist notes in Data/recruit/meta.json. Reports are cached in this browser (IndexedDB), so only new ones are downloaded.
+   The maths lives in recruit-engine.js (RECRUIT). */
+const RC=window.RECRUIT, RC_LS='matchTagger.recruit.v1', RC_DIR='Data/recruit';
+let rcReports={}, rcMeta={people:{},comp:{}}, rcPend=new Set(), rcState='idle', rcSyncing=false, rcBm=null, rcBmKey='', rcInitP=null, rcMetaTimer=null, rcDbP=null;
+const rcUi={tab:'players',comp:'',season:'',grp:'all',minMin:'auto',q:'',team:'',set:'role',show:'val',sort:'score',dir:-1,shrink:true,padj:false,cmp:[],cmpGrp:'',more:0,how:false,up:null,asGrp:'',asFor:'',delAsk:null,syncing:false};
+const RC_ST=[['','Not on a list'],['watch','Watch list'],['scout','Scout live'],['target','Target'],['contact','Contacted'],['no','Not for us']];
+const RC_SHORT={g90:'G',a90:'A',ga90:'G+A',xg90:'xG',sh90:'Shots',sot90:'On target',shacc:'On target %',xgps:'xG/shot',gmx90:'G − xG',boxr90:'Box rec.',kp90:'Key passes',pkp90:'Pre-key',cr90:'Crosses',cracc:'Cross %',az90:'→ Assist zone',hz90:'→ Hot zone',dc90:'Deep compl.',f390:'→ Final third',dir90:'Direct',lg90:'Long',sw90:'Switches',dr90:'Dribbles',fdr90:'Fwd dribbles',f3r90:'F3 rec.',pas90:'Passes',pasacc:'Pass %',diracc:'Direct %',mdacc:'Medium %',lgacc:'Long %',def90:'Def. actions',rec90:'Recoveries',int90:'Intercept.',tkw90:'Tackles won',tkacc:'Tackle %',aerw90:'Aerials won',aeracc:'Aerial %',blk90:'Blocks',clr90:'Clearances',act90:'Actions',off90:'Off. actions',ft:'Final-third %',sav90:'Saves',savpct:'Save %',sax90:'Saves vs exp.',conc90:'Conceded',clm90:'Claims'};
+const RC_CATC={output:'#E07A3F',shoot:'#E07A3F',create:'#C9A227',prog:'#2E9E6B',pass:'#2B8FD2',def:'#6C63D9',inv:'#8794A1',gk:'#0E9AA7'};
+const RC_SETS=[['role','Key metrics'],['output','Output'],['shoot','Shooting'],['create','Creating'],['prog','Progressing'],['pass','Passing'],['def','Defending'],['gk','Goalkeeping']];
+const RC_CMPC=['#0078BF','#E07A3F','#2E9E6B'];
+function rcLoadUi(){ try{ const x=JSON.parse(localStorage.getItem(RC_LS)||'null'); if(x){ ['tab','comp','season','grp','minMin','set','show','sort','dir','shrink','padj','cmp','cmpGrp'].forEach(k=>{ if(x[k]!=null) rcUi[k]=x[k]; }); if(x.meta&&x.meta.people) rcMeta=Object.assign({people:{},comp:{}},x.meta); if(Array.isArray(x.pend)) rcPend=new Set(x.pend); } }catch(e){} }
+function rcStoreUi(){ try{ const o={meta:rcMeta,pend:[...rcPend]}; ['tab','comp','season','grp','minMin','set','show','sort','dir','shrink','padj','cmp','cmpGrp'].forEach(k=>{ o[k]=rcUi[k]; }); localStorage.setItem(RC_LS,JSON.stringify(o)); }catch(e){} }
+rcLoadUi();
+/* browser cache: reports and not-yet-uploaded PDFs */
+function rcDb(){ if(!rcDbP) rcDbP=new Promise((res,rej)=>{ const r=indexedDB.open('matchTaggerRecruit',1); r.onupgradeneeded=()=>{ r.result.createObjectStore('rep'); r.result.createObjectStore('pdf'); }; r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); return rcDbP; }
+async function rcIdb(store,mode,fn){ const db=await rcDb(); return new Promise((res,rej)=>{ const tx=db.transaction(store,mode), r=fn(tx.objectStore(store)); let out; if(r) r.onsuccess=()=>{ out=r.result; }; tx.oncomplete=()=>res(out); tx.onerror=()=>rej(tx.error); tx.onabort=()=>rej(tx.error); }); }
+const rcPut=(st,k,v)=>rcIdb(st,'readwrite',s=>s.put(v,k)), rcDelI=(st,k)=>rcIdb(st,'readwrite',s=>s.delete(k)), rcGetI=(st,k)=>rcIdb(st,'readonly',s=>s.get(k));
+const rcAllI=()=>rcIdb('rep','readonly',s=>s.getAll());
+function rcInit(){ if(!rcInitP) rcInitP=(async()=>{ try{ ((await rcAllI())||[]).forEach(r=>{ if(r&&r.id&&Array.isArray(r.players)) rcReports[r.id]=r; }); }catch(e){ console.warn('recruit cache',e); }
+  rcState='ready'; rcBm=null; if(view==='recruit') renderRecruit(); rcSync(); })(); return rcInitP; }
+const rcComp=r=>(rcMeta.comp[r.id]&&rcMeta.comp[r.id].v)||r.comp||'Other';
+const rcRepTitle=r=>`${r.home||'?'} ${r.hg==null?'':r.hg}–${r.ag==null?'':r.ag} ${r.away||'?'}`;
+/* after the folder / online storage connects */
+async function rcSync(){
+  if(!col||rcSyncing) return; if(rcState!=='ready'){ rcInit(); return; }
+  rcSyncing=true; rcUi.syncing=true; let changed=false;
+  try{
+    try{ const t=await FSX.readText(RC_DIR+'/meta.json'); if(t) changed=rcMergeMeta(JSON.parse(t))||changed; }catch(e){ console.warn(e); }
+    let items=null; try{ items=await FSX.list(RC_DIR+'/reports'); }catch(e){ items=null; }
+    if(items){
+      const files=items.filter(x=>x.kind==='file'&&/^r[\w-]+\.json$/.test(x.name)), remote=new Set(files.map(x=>x.name.slice(0,-5)));
+      const todo=files.filter(x=>!rcReports[x.name.slice(0,-5)]);
+      let i=0; const worker=async()=>{ while(i<todo.length){ const it=todo[i++], id=it.name.slice(0,-5);
+        try{ const r=JSON.parse(await (await it.handle.getFile()).text()); if(r&&r.id===id&&Array.isArray(r.players)){ rcReports[id]=r; rcPut('rep',id,r).catch(()=>{}); changed=true; } }catch(e){ console.warn('report',id,e); } } };
+      await Promise.all([worker(),worker(),worker(),worker(),worker(),worker()]);
+      Object.keys(rcReports).forEach(id=>{ if(!remote.has(id)&&!rcPend.has(id)){ delete rcReports[id]; rcDelI('rep',id).catch(()=>{}); changed=true; } });   // deleted on another device
+    }
+    await rcPush(); await rcMetaFlush();
+  } finally { rcSyncing=false; rcUi.syncing=false; }
+  if(changed){ rcBm=null; if(view==='recruit'&&!rcEditing()) renderRecruit(); }
+}
+async function rcPush(){
+  if(!col) return;
+  for(const id of [...rcPend]){ const r=rcReports[id]; if(!r){ rcPend.delete(id); continue; }
+    try{ await FSX.write(RC_DIR+'/reports/'+id+'.json',JSON.stringify(r));
+      const pdf=await rcGetI('pdf',id).catch(()=>null); if(pdf){ await FSX.write(RC_DIR+'/pdf/'+id+'.pdf',pdf); rcDelI('pdf',id).catch(()=>{}); }
+      rcPend.delete(id); rcStoreUi(); }
+    catch(e){ console.error(e); if(e&&e.name==='AuthError'&&typeof authLost==='function') authLost(); return; } }
+}
+function rcMergeMeta(rm){ let ch=false; if(!rm) return false;
+  ['people','comp'].forEach(sec=>{ Object.entries(rm[sec]||{}).forEach(([k,v])=>{ const l=rcMeta[sec][k]; if(!l||(v&&(v.upd||0)>(l.upd||0))){ rcMeta[sec][k]=v; ch=true; } }); });
+  if(ch){ rcStoreUi(); rcBm=null; } return ch; }
+function rcMetaTouch(){ rcStoreUi(); clearTimeout(rcMetaTimer); rcMetaTimer=setTimeout(rcMetaFlush,900); }
+async function rcMetaFlush(){ if(!col) return; try{ await FSX.write(RC_DIR+'/meta.json',JSON.stringify(rcMeta)); }catch(e){ console.warn(e); if(e&&e.name==='AuthError'&&typeof authLost==='function') authLost(); } }
+const rcEditing=()=>{ const a=document.activeElement; return !!(a&&a.closest&&a.closest('#view-recruit')&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.type!=='checkbox'); };
+const rcPerson=k=>rcMeta.people[k]||{};
+function rcSetPerson(k,patch){ rcMeta.people[k]=Object.assign({},rcMeta.people[k]||{},patch,{upd:Date.now()}); rcMetaTouch(); }
+
+/* ---------- reading PDFs ---------- */
+async function rcPdfLib(){ if(!window.pdfjsLib) await loadScript('vendor/pdfjs/pdf.min.js'); window.pdfjsLib.GlobalWorkerOptions.workerSrc='vendor/pdfjs/pdf.worker.min.js'; return window.pdfjsLib; }
+async function rcUpload(files){
+  files=[...(files||[])].filter(f=>/\.pdf$/i.test(f.name)||f.type==='application/pdf');
+  if(!files.length) return toast('Choose SciSports PDF reports.');
+  await rcInit();
+  const up=rcUi.up={list:files.map(f=>({name:f.name,st:'wait',msg:''})),done:false,saving:false}; rcUpPaint();
+  let lib; try{ lib=await rcPdfLib(); }catch(e){ up.list.forEach(x=>{ x.st='err'; x.msg='The PDF reader could not load. Check your internet connection.'; }); up.done=true; return rcUpPaint(); }
+  let added=0;
+  for(let i=0;i<files.length;i++){ const f=files[i], it=up.list[i]; it.st='busy'; rcUpPaint();
+    try{ const r=await RC.parsePdf(lib,await f.arrayBuffer(),f.name); r.uploadedAt=Date.now();
+      if(rcReports[r.id]){ it.st='dup'; it.msg=rcRepTitle(r)+': already uploaded ('+r.team+')'; rcUpPaint(); continue; }
+      const skipped=(r.warn||[]).length; if(!skipped) delete r.warn;
+      rcReports[r.id]=r; rcPend.add(r.id); rcStoreUi(); await rcPut('rep',r.id,r).catch(e=>console.warn(e)); await rcPut('pdf',r.id,f).catch(e=>console.warn(e)); added++;
+      it.st='ok'; it.msg=`${rcRepTitle(r)} · ${r.players.length} players of ${r.team}`+(skipped?` · ${skipped} page${skipped===1?'':'s'} skipped`:'');
+    }catch(e){ console.error(e); it.st='err'; it.msg=/password|Invalid PDF|InvalidPDF/i.test(e.message||'')?'This file is not a readable PDF.':(e.message||'Could not read this file.'); }
+    rcUpPaint(); }
+  up.done=true; rcBm=null;
+  if(added){ renderRecruit(); if(col){ up.saving=true; rcUpPaint(); await rcPush(); up.saving=false; } }
+  if(added&&view==='recruit'&&!rcEditing()) renderRecruit(); else rcUpPaint();
+}
+function rcUpHtml(){ const up=rcUi.up; if(!up) return '';
+  const n=k=>up.list.filter(x=>x.st===k).length, busy=!up.done;
+  const ic={wait:'·',busy:'…',ok:'✓',dup:'=',err:'!'};
+  return `<div class="rc-up card"><div class="card-head"><h2>${busy?'Reading reports…':'Upload finished'}</h2><span class="hint">${n('ok')} added${n('dup')?' · '+n('dup')+' already there':''}${n('err')?' · '+n('err')+' not readable':''}${up.saving?' · saving online…':(up.done&&n('ok')&&col&&!rcPend.size?' · saved online':'')}${up.done&&n('ok')&&!col?' · saved in this browser (connect storage to keep them online)':''}</span>
+    ${up.done?'<button class="btn sm ghost" data-rcupx>Close</button>':''}</div>
+    <ul class="rc-up-l">${up.list.map(x=>`<li class="st-${x.st}"><span class="i">${ic[x.st]}</span><b>${esc(x.name)}</b>${x.msg?`<span>${esc(x.msg)}</span>`:''}</li>`).join('')}</ul></div>`; }
+function rcUpPaint(){ const el=$('#rcUp'); if(el) el.innerHTML=rcUpHtml(); else if(view==='recruit') renderRecruit(); }
+async function rcDelete(id){ const r=rcReports[id]; if(!r) return;
+  delete rcReports[id]; rcPend.delete(id); rcStoreUi(); rcBm=null; rcDelI('rep',id).catch(()=>{}); rcDelI('pdf',id).catch(()=>{});
+  if(col){ try{ await FSX.remove(RC_DIR+'/reports/'+id+'.json'); await FSX.remove(RC_DIR+'/pdf/'+id+'.pdf'); }catch(e){ console.warn(e); } }
+  renderRecruit(); toast('Report removed.'); }
+async function rcOpenPdf(id){
+  const w=window.open('','_blank'); let blob=null;
+  try{ blob=await rcGetI('pdf',id); }catch(e){}
+  if(!blob&&col){ try{ blob=await FSX.readBlob(RC_DIR+'/pdf/'+id+'.pdf'); }catch(e){ console.warn(e); } }
+  if(!blob){ if(w) w.close(); return toast('The original PDF is not stored for this report.'); }
+  const url=URL.createObjectURL(new Blob([blob],{type:'application/pdf'})); if(w) w.location.href=url; else location.href=url; setTimeout(()=>URL.revokeObjectURL(url),120000); }
+
+/* ---------- scope + benchmark ---------- */
+function rcOptions(){ const reps=Object.values(rcReports);
+  const seasons=[...new Set(reps.map(r=>r.season).filter(Boolean))].sort().reverse();
+  const season=rcUi.season==='all'?'all':(seasons.includes(rcUi.season)?rcUi.season:(seasons[0]||'all'));
+  const cnt={}; reps.filter(r=>season==='all'||r.season===season).forEach(r=>{ const c=rcComp(r); cnt[c]=(cnt[c]||0)+1; });
+  const comps=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b));
+  const comp=rcUi.comp==='all'?'all':(comps.includes(rcUi.comp)?rcUi.comp:(comps[0]||'all'));
+  return {seasons,comps,season,comp,allComps:[...new Set(reps.map(rcComp))].sort()}; }
+/* "Auto" minimum: about 30% of the most minutes anyone has in this selection (0, 90, 180 or 270), so a young dataset still shows players */
+function rcMin(){ if(rcUi.minMin!=='auto') return +rcUi.minMin||0; const o=rcOptions(), tot={};
+  Object.values(rcReports).forEach(r=>{ if(o.comp!=='all'&&rcComp(r)!==o.comp) return; if(o.season!=='all'&&r.season!==o.season) return; r.players.forEach(p=>{ const k=RC.playerKey(p.n,r.team); tot[k]=(tot[k]||0)+((p.s&&p.s.min)||0); }); });
+  const mx=Math.max(0,...Object.values(tot)); return [270,180,90,0].find(v=>v<=mx*.3)||0; }
+function rcBench(over){ const o=rcOptions(), ctx=Object.assign({comp:o.comp,season:o.season,minMin:rcMin(),shrink:rcUi.shrink,padj:rcUi.padj,compOf:rcComp},over||{});
+  const key=JSON.stringify([ctx.comp,ctx.season,ctx.minMin,ctx.shrink,ctx.padj]);
+  if(!over&&rcBm&&rcBmKey===key) return rcBm;
+  const B=RC.build(Object.values(rcReports),ctx); if(!over){ rcBm=B; rcBmKey=key; } return B; }
+const rcScopeLabel=B=>`${B.ctx.comp==='all'?'all competitions':B.ctx.comp} · ${B.ctx.season==='all'?'all seasons':B.ctx.season}`;
+const rcFmt=(m,v)=>{ if(v==null||isNaN(v)) return '–'; if(m.u==='pct') return Math.round(v)+'%'; const dp=m.dp!=null?m.dp:(Math.abs(v)>=10?1:2); return (m.signed&&v>0.0049?'+':'')+v.toFixed(dp); };
+const rcTint=p=>p==null?'':p>=50?`background:rgba(46,158,107,${((p-50)/50*.42).toFixed(3)})`:`background:rgba(224,106,82,${((50-p)/50*.38).toFixed(3)})`;
+const rcOrd=n=>{ n=Math.round(n); const s=['th','st','nd','rd'], v=n%100; return n+(s[(v-20)%10]||s[v]||s[0]); };
+const rcRel=min=>min<270?['low','Small sample']:min<630?['mid','Fair sample']:['high','Solid sample'];
+const rcGrpOf=a=>RC.GROUP_NAME[a.grp]||a.grp;
+const rcUnit=m=>m.u==='p90'?'per 90 minutes':m.u==='pct'?'success rate':'ratio';
+function rcSetIds(set,grp){
+  if(set==='role') return grp==='all'?RC.OUTFIELD_ALL:(RC.TEMPLATES[grp]||RC.OUTFIELD_ALL);
+  return RC.METRICS.filter(m=>m.c===set&&(set!=='gk'||true)).map(m=>m.id); }
+
+/* ---------- view ---------- */
+function renderRecruit(){
+  const el=$('#view-recruit'); if(!el) return;
+  if(rcState!=='ready'){ rcInit(); el.innerHTML=`<div class="wrap page"><p class="empty">Loading recruitment data…</p></div>`; return; }
+  if(viewArg) return rcRenderProfile(el);
+  const reps=Object.values(rcReports), o=rcOptions(), B=rcBench();
+  const matches=new Set(reps.map(r=>r.date+'|'+RC.fold(r.home)+'|'+RC.fold(r.away))).size;
+  const people=new Set(); reps.forEach(r=>r.players.forEach(p=>people.add(RC.playerKey(p.n,r.team))));
+  const listed=Object.entries(rcMeta.people).filter(([,v])=>v&&v.st&&v.st!=='no').length;
+  const tabs=[['players','Players'],['short','Shortlist'+(listed?` (${listed})`:'')],['cmp','Compare'+(rcUi.cmp.length?` (${rcUi.cmp.length})`:'')],['teams','Teams'],['reports','Reports'+(reps.length?` (${reps.length})`:'')]];
+  el.innerHTML=`<div class="wrap page rc-page">
+    <header class="page-head"><div><span class="eyebrow">Recruitment · SciSports data</span><h1>Recruitment</h1>
+      <p>${reps.length?`${reps.length} report${reps.length===1?'':'s'} · ${matches} match${matches===1?'':'es'} · ${people.size} players${rcPend.size&&col?' · '+rcPend.size+' still saving':''}`:'Upload SciSports player reports to build a benchmark per position.'}</p></div>
+      <div class="page-actions"><label class="btn primary rc-upbtn">${IC.plus} Upload reports<input type="file" id="rcFile" accept="application/pdf,.pdf" multiple hidden></label></div></header>
+    <div id="rcUp">${rcUpHtml()}</div>
+    ${reps.length?`
+    <div class="rc-scope">
+      <label class="f">Competition<select data-rcs="comp"><option value="all"${o.comp==='all'?' selected':''}>All competitions</option>${o.comps.map(c=>`<option${c===o.comp?' selected':''}>${esc(c)}</option>`).join('')}</select></label>
+      <label class="f">Season<select data-rcs="season"><option value="all"${o.season==='all'?' selected':''}>All seasons</option>${o.seasons.map(s=>`<option${s===o.season?' selected':''}>${esc(s)}</option>`).join('')}</select></label>
+      <label class="f">Benchmark: at least<select data-rcs="minMin"><option value="auto"${rcUi.minMin==='auto'?' selected':''}>Auto (${rcMin()} min)</option>${[0,90,180,270,450,630,900].map(v=>`<option value="${v}"${v===rcUi.minMin?' selected':''}>${v} min</option>`).join('')}</select></label>
+      <label class="rc-chk" title="Players with few minutes are pulled towards the average, so one lucky match does not top the list"><input type="checkbox" data-rcs="shrink" ${rcUi.shrink?'checked':''}> Small-sample correction</label>
+      <label class="rc-chk" title="Defensive numbers scaled to a 50/50 share of the ball. Only possible for matches where both teams' reports are uploaded."><input type="checkbox" data-rcs="padj" ${rcUi.padj?'checked':''}> Possession-adjusted defending <small>(${B.possKnown}/${B.nRep} reports)</small></label>
+      <button class="btn sm ghost" data-rchow aria-expanded="${rcUi.how}">How it works</button>
+    </div>
+    ${rcUi.how?rcHowHtml():''}
+    <div class="seg rc-tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" data-rctab="${k}" aria-pressed="${rcUi.tab===k}">${esc(l)}</button>`).join('')}</div>
+    <div id="rcBody">${rcUi.tab==='short'?rcShortHtml(B):rcUi.tab==='cmp'?rcCmpHtml(B):rcUi.tab==='teams'?rcTeamsHtml(B):rcUi.tab==='reports'?rcReportsHtml():rcPlayersHtml(B)}</div>`
+    :`<label class="rc-drop" for="rcFile2"><b>Drop SciSports PDF reports here</b><span>or click to choose them. Upload as many as you like: every match makes the benchmark more reliable. Both teams' versions of a match can be uploaded.</span><input type="file" id="rcFile2" accept="application/pdf,.pdf" multiple hidden></label>${rcHowHtml()}`}
+  </div>`;
+}
+function rcHowHtml(){ return `<div class="rc-how card"><h2>How the benchmark works</h2>
+  <ol>
+    <li><b>Everything per 90 minutes.</b> Counts (passes, recoveries, shots…) are added up over all her matches and divided by her minutes. A player who came on for 12 minutes is not compared on raw totals.</li>
+    <li><b>Rates from totals.</b> Percentages (pass accuracy, tackle success…) are total successes divided by total attempts, not an average of match percentages, so a 3-pass match does not count as much as a 40-pass match.</li>
+    <li><b>Compared with her own role.</b> Each player gets a position group from where she played most minutes (goalkeeper, centre back, full back, defensive, central or attacking midfielder, winger, centre forward). The league average is the average of that group in the chosen competition and season. With fewer than 8 players in a group, the comparison widens to defenders, midfielders or attackers, and the page says so.</li>
+    <li><b>Percentiles.</b> 80th percentile = better than 80% of that group. Colours: green above the middle, red below. For goals conceded, lower is better.</li>
+    <li><b>Small-sample correction.</b> With few minutes, numbers swing wildly. The ranking pulls each player towards the group average as if she had played about 3 extra average matches (or a few extra average attempts for percentages). The more she plays, the less this matters. The numbers shown are always her real numbers.</li>
+    <li><b>Possession-adjusted defending</b> (optional). Teams that have the ball a lot defend less. When both teams' reports of a match are uploaded, the share of passes tells who had the ball, and recoveries, interceptions, tackles, blocks and clearances are scaled to a 50/50 match.</li>
+    <li><b>Profile score</b> = the average percentile on the 10–12 metrics that matter most for her role. <b>Similar players</b> are found on those same metrics.</li>
+    <li><b>Action map.</b> The dots on SciSports' "Action Distribution" pitch are read from the PDF and added up over her matches: where she gets on the ball, and what share of her actions is in the final third.</li>
+  </ol>
+  <p class="hint">Keep in mind: youth data is noisy, teams differ in strength, and SciSports only shows what happened on the ball. Use the numbers to decide who to go and watch, not instead of watching.</p></div>`; }
+
+function rcFilterPlayers(B,opts){ opts=opts||{}; const q=RC.fold(rcUi.q).trim();
+  return B.players.filter(a=>(opts.allMin||a.min>=B.ctx.minMin)&&(rcUi.grp==='all'||a.grp===rcUi.grp)&&(!rcUi.team||a.teams[rcUi.team])&&(!q||q.split(' ').every(w=>RC.fold(a.name+' '+Object.keys(a.teams).join(' ')).includes(w)))); }
+function rcPlayersHtml(B){
+  const grp=rcUi.grp, ids=rcSetIds(rcUi.set,grp).filter(id=>grp==='GK'?true:!RC.MET[id].gk);
+  const teams=[...new Set(B.players.flatMap(a=>Object.keys(a.teams)))].sort();
+  let list=rcFilterPlayers(B).map(a=>({a,score:B.score(a),L:Object.fromEntries(ids.map(id=>[id,B.line(a,id)]))}));
+  const sk=rcUi.sort, d=rcUi.dir;
+  const sv=x=>sk==='score'?x.score:sk==='name'?x.a.name:sk==='min'?x.a.min:sk==='mp'?x.a.mp:sk==='pos'?RC.GROUPS.indexOf(x.a.grp):(x.L[sk]?(rcUi.show==='pct'?x.L[sk].pct:(rcUi.shrink?x.L[sk].adj:x.L[sk].raw)):null);
+  list.sort((x,y)=>{ const a=sv(x), b=sv(y); if(a==null&&b==null) return 0; if(a==null) return 1; if(b==null) return -1; return (typeof a==='string'?a.localeCompare(b):a-b)*d; });
+  const below=B.players.filter(a=>a.min<B.ctx.minMin&&(rcUi.grp==='all'||a.grp===rcUi.grp)).length;
+  const shown=list.slice(0,100+rcUi.more*100);
+  const sets=RC_SETS.filter(([k])=>k!=='gk'||grp==='GK'||grp==='all').filter(([k])=>grp!=='GK'||['role','pass','gk','def','inv'].includes(k));
+  const th=(k,l,t,cls)=>`<th class="${cls||''}"><button data-rcsort="${k}" title="${esc(t||l)}">${esc(l)}${sk===k?(d>0?' ↑':' ↓'):''}</button></th>`;
+  const pool=grp!=='all'?B.pool(grp):null;
+  return `<div class="rc-filters">
+      <div class="seg rc-grp" role="group" aria-label="Position">${['all',...RC.GROUPS].map(g=>`<button data-rcgrp="${g}" aria-pressed="${grp===g}" title="${g==='all'?'All positions':RC.GROUP_NAME[g]}">${g==='all'?'All':g}</button>`).join('')}</div>
+      <input type="search" id="rcQ" placeholder="Search player or team" value="${esc(rcUi.q)}" aria-label="Search players">
+      <select data-rcs="team" aria-label="Team"><option value="">All teams</option>${teams.map(t=>`<option${t===rcUi.team?' selected':''}>${esc(t)}</option>`).join('')}</select>
+    </div>
+    <div class="rc-filters"><div class="seg" role="group" aria-label="Metrics">${sets.map(([k,l])=>`<button data-rcset="${k}" aria-pressed="${rcUi.set===k}">${l}</button>`).join('')}</div>
+      <div class="seg" role="group" aria-label="Show"><button data-rcshow="val" aria-pressed="${rcUi.show==='val'}">Per 90</button><button data-rcshow="pct" aria-pressed="${rcUi.show==='pct'}">Percentile</button></div></div>
+    <p class="hint">${list.length} player${list.length===1?'':'s'} with at least ${B.ctx.minMin} minutes in ${esc(rcScopeLabel(B))}${below?` · ${below} with fewer minutes hidden (lower "at least" to see them)`:''}.
+      ${pool?` Compared with ${pool.list.length} ${esc(pool.label)}${pool.level!=='group'?` (too few ${esc(pool.want)} yet)`:''}.`:' Each player is compared with her own position group.'} Colour: green = above the group average, red = below.</p>
+    ${list.length?`<div class="tbl-wrap rc-tbl"><table><thead><tr><th></th>${th('name','Player','Player','name')}${th('pos','Pos','Position group')}${th('min','Min','Minutes played')}${th('mp','MP','Matches played')}${th('score','Score','Profile score: average percentile on the key metrics of her role')}
+      ${ids.map(id=>th(id,RC_SHORT[id]||id,RC.MET[id].l+' — '+rcUnit(RC.MET[id])+(RC.MET[id].note?' ('+RC.MET[id].note+')':''))).join('')}</tr></thead><tbody>
+      ${shown.map(({a,score,L})=>{ const pm=rcPerson(a.key), on=pm.st&&pm.st!=='no';
+        return `<tr data-rcp="${a.key}"><td><button class="rc-star${on?' on':''}" data-rcstar="${a.key}" aria-label="${on?'On the shortlist':'Add to the watch list'}" title="${on?esc((RC_ST.find(x=>x[0]===pm.st)||[])[1]||''):'Add to the watch list'}">${on?'★':'☆'}</button></td>
+        <td class="name"><button class="rc-pl" data-go="recruit" data-arg="${a.key}"><b>${esc(a.name)}</b><small>${esc(a.team)}</small></button></td><td title="${esc(a.pos)}">${esc(a.grp)}</td><td>${Math.round(a.min)}</td><td>${a.mp}</td>
+        <td class="rc-score" style="${rcTint(score)}">${score==null?'–':Math.round(score)}</td>
+        ${ids.map(id=>{ const l=L[id]; return `<td style="${rcTint(l.pct)}" title="${esc(RC.MET[id].l)}: ${rcFmt(l.m,l.raw)}${l.pct!=null?' · '+rcOrd(l.pct)+' percentile':''} · group average ${rcFmt(l.m,l.avg)}">${rcUi.show==='pct'?(l.pct==null?'–':Math.round(l.pct)):rcFmt(l.m,l.raw)}</td>`; }).join('')}</tr>`; }).join('')}
+      </tbody></table></div>${list.length>shown.length?`<button class="btn sm" data-rcmore>Show more (${list.length-shown.length} left)</button>`:''}`
+    :`<p class="empty">No players match. Try a lower minimum, another position or clear the search.</p>`}`;
+}
+function rcShortHtml(B){
+  const all=rcBench({comp:'all',season:'all',minMin:0});
+  const rows=Object.entries(rcMeta.people).filter(([,v])=>v&&v.st).map(([k,v])=>({k,v,a:B.byKey.get(k)||all.byKey.get(k)})).filter(x=>x.a);
+  if(!rows.length) return `<p class="empty">Nobody on the shortlist yet. Click ☆ next to a player, or set a status on her page.</p>`;
+  return RC_ST.filter(([k])=>k).map(([st,lab])=>{ const r=rows.filter(x=>x.v.st===st); if(!r.length) return '';
+    return `<section class="rc-sl"><h3>${esc(lab)} <span>${r.length}</span></h3><div class="rc-cards">${r.sort((x,y)=>(y.v.stars||0)-(x.v.stars||0)||x.a.name.localeCompare(y.a.name)).map(({k,v,a})=>{ const inB=B.byKey.get(k), sc=inB?B.score(inB):null;
+      return `<button class="rc-card" data-go="recruit" data-arg="${k}"><span class="rc-card-top"><b>${esc(a.name)}</b>${v.stars?`<span class="rc-stars-s">${'★'.repeat(v.stars)}</span>`:''}</span>
+        <span class="hint">${esc(rcGrpOf(a))} · ${esc(a.team)}${v.born?' · born '+esc(v.born):''}</span>
+        <span class="rc-card-n"><span><b>${Math.round(a.min)}</b> min</span><span><b>${a.s.g||0}</b> G</span><span><b>${a.s.a||0}</b> A</span>${sc!=null?`<span class="rc-sc" style="${rcTint(sc)}"><b>${Math.round(sc)}</b> score</span>`:''}</span>
+        ${v.note?`<span class="rc-note">${esc(v.note.length>140?v.note.slice(0,140)+'…':v.note)}</span>`:''}</button>`; }).join('')}</div></section>`; }).join(''); }
+function rcTeamsHtml(B){ const t=B.table();
+  if(!t.length) return `<p class="empty">No results in this selection.</p>`;
+  return `<p class="hint">Table built from the uploaded matches only (${esc(rcScopeLabel(B))}). "Reports" = how many of that team's player reports are uploaded: more reports = better benchmark for her players.</p>
+  <div class="tbl-wrap"><table><thead><tr><th>#</th><th class="name">Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th><th>Reports</th><th></th></tr></thead><tbody>
+  ${t.map((x,i)=>`<tr><td>${i+1}</td><td class="name"><b>${esc(x.team)}</b></td><td>${x.p}</td><td>${x.w}</td><td>${x.d}</td><td>${x.l}</td><td>${x.gf}</td><td>${x.ga}</td><td>${x.gd>0?'+':''}${x.gd}</td><td><b>${x.pts}</b></td><td>${x.sides}</td><td>${x.sides?`<button class="btn sm ghost" data-rcteam="${esc(x.team)}">Players</button>`:''}</td></tr>`).join('')}</tbody></table></div>`; }
+function rcReportsHtml(){
+  const reps=Object.values(rcReports).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||a.team.localeCompare(b.team));
+  const byM={}; reps.forEach(r=>{ const k=r.date+'|'+RC.fold(r.home)+'|'+RC.fold(r.away); byM[k]=(byM[k]||0)+1; });
+  const comps=[...new Set(reps.map(rcComp).concat(['WU14','WU15','WU16','WU17','WU18','WU19']))].sort();
+  return `<datalist id="rcCompList">${comps.map(c=>`<option value="${esc(c)}">`).join('')}</datalist>
+  <p class="hint">Each SciSports file holds one team's players. Upload the other team's version of a match too and both teams count, and possession can be worked out. The competition is read from the team names (e.g. WU16); change it here if a report belongs in another group.</p>
+  <div class="tbl-wrap"><table class="rc-reps"><thead><tr><th>Date</th><th class="name">Match</th><th class="name">Players of</th><th>Competition</th><th>Players</th><th></th></tr></thead><tbody>
+  ${reps.map(r=>{ const k=r.date+'|'+RC.fold(r.home)+'|'+RC.fold(r.away);
+    return `<tr><td>${esc(r.date)}</td><td class="name">${esc(rcRepTitle(r))}${byM[k]>1?' <span class="rc-both" title="Both teams uploaded">both teams</span>':''}</td><td class="name">${esc(r.team)}${rcPend.has(r.id)?' <span class="hint">· not saved online yet</span>':''}</td>
+      <td><input class="rc-compin" list="rcCompList" data-rccomp="${r.id}" value="${esc(rcComp(r))}" aria-label="Competition" size="8"></td><td>${r.players.length}</td>
+      <td class="rc-ract"><button class="btn sm ghost" data-rcpdf="${r.id}">PDF</button>${rcUi.delAsk===r.id?`<span class="confirm">Remove?<button class="btn sm danger" data-rcdelok="${r.id}">Remove</button><button class="btn sm ghost" data-rcdelno>Keep</button></span>`:`<button class="btn sm ghost" data-rcdel="${r.id}" aria-label="Remove this report">Remove</button>`}</td></tr>`; }).join('')}
+  </tbody></table></div>`; }
+
+/* ---------- charts ---------- */
+function rcPizza(items){
+  const W=520, C=W/2, r0=36, r1=168, n=items.length, step=Math.PI*2/n;
+  const pt=(r,a)=>[C+r*Math.cos(a),C+r*Math.sin(a)];
+  const arc=(ra,rb,a0,a1)=>{ const [x0,y0]=pt(rb,a0),[x1,y1]=pt(rb,a1),[x2,y2]=pt(ra,a1),[x3,y3]=pt(ra,a0), lg=a1-a0>Math.PI?1:0;
+    return `M${x0.toFixed(1)},${y0.toFixed(1)}A${rb},${rb} 0 ${lg} 1 ${x1.toFixed(1)},${y1.toFixed(1)}L${x2.toFixed(1)},${y2.toFixed(1)}A${ra},${ra} 0 ${lg} 0 ${x3.toFixed(1)},${y3.toFixed(1)}Z`; };
+  let s=`<svg class="rc-pizza" viewBox="0 0 ${W} ${W}" role="img" aria-label="Percentiles on the key metrics of her role">`;
+  [25,50,75].forEach(p=>{ s+=`<circle cx="${C}" cy="${C}" r="${r0+(r1-r0)*p/100}" class="rc-pz-ring${p===50?' mid':''}"/>`; });
+  items.forEach((it,i)=>{ const a0=-Math.PI/2+i*step+0.012, a1=a0+step-0.024, col=RC_CATC[it.c]||'#888';
+    s+=`<path d="${arc(r0,r1,a0,a1)}" class="rc-pz-bg"/>`;
+    if(it.pct!=null) s+=`<path d="${arc(r0,r0+(r1-r0)*Math.max(2,it.pct)/100,a0,a1)}" fill="${col}"><title>${esc(it.label)}: ${esc(it.val)} · ${rcOrd(it.pct)} percentile</title></path>`;
+    const am=(a0+a1)/2, rv=it.pct==null?r0+14:Math.max(r0+14,r0+(r1-r0)*it.pct/100-14), [vx,vy]=pt(rv,am);
+    s+=`<text x="${vx.toFixed(1)}" y="${(vy+4).toFixed(1)}" class="rc-pz-v${it.pct==null||it.pct<22?' lo':''}" text-anchor="middle">${it.pct==null?'–':Math.round(it.pct)}</text>`;
+    const [lx,ly]=pt(r1+16,am), c=Math.cos(am), anc=Math.abs(c)<.2?'middle':c>0?'start':'end';
+    const words=it.label.split(' '), lines=[]; let cur=''; words.forEach(w=>{ if((cur+' '+w).trim().length>14&&cur){ lines.push(cur); cur=w; } else cur=(cur+' '+w).trim(); }); if(cur) lines.push(cur);
+    const dy=Math.sin(am)<-.2?-(lines.length-1)*12:Math.sin(am)>.2?4:-(lines.length-1)*6+4;
+    s+=`<text x="${lx.toFixed(1)}" y="${(ly+dy).toFixed(1)}" text-anchor="${anc}" class="rc-pz-l">${lines.map((t,j)=>`<tspan x="${lx.toFixed(1)}" dy="${j?12:0}">${esc(t)}</tspan>`).join('')}<tspan x="${lx.toFixed(1)}" dy="12" class="rc-pz-n">${esc(it.val)}</tspan></text>`;
+  });
+  return s+'</svg>'; }
+function rcRadar(series,labels){
+  const W=440, C=W/2, R=150, n=labels.length, pt=(r,i)=>[C+r*Math.cos(-Math.PI/2+i*2*Math.PI/n),C+r*Math.sin(-Math.PI/2+i*2*Math.PI/n)];
+  let s=`<svg class="rc-radar" viewBox="0 0 ${W} ${W}" role="img" aria-label="Percentile comparison">`;
+  [25,50,75,100].forEach(p=>{ s+=`<polygon class="rc-pz-ring${p===50?' mid':''}" points="${labels.map((_,i)=>pt(R*p/100,i).map(v=>v.toFixed(1)).join(',')).join(' ')}"/>`; });
+  labels.forEach((l,i)=>{ const [x,y]=pt(R,i), [lx,ly]=pt(R+18,i), c=Math.cos(-Math.PI/2+i*2*Math.PI/n);
+    s+=`<line x1="${C}" y1="${C}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" class="rc-pz-ring"/><text x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="${Math.abs(c)<.2?'middle':c>0?'start':'end'}" class="rc-pz-l">${esc(l)}</text>`; });
+  series.forEach((sr,j)=>{ s+=`<polygon points="${sr.map((p,i)=>pt(R*Math.max(0,p==null?0:p)/100,i).map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${RC_CMPC[j]}" fill-opacity=".16" stroke="${RC_CMPC[j]}" stroke-width="2.2" stroke-linejoin="round"/>`; });
+  return s+'</svg>'; }
+function rcHeat(maps){
+  const z=RC.zones(maps); if(!z.n) return '';
+  let dots=''; maps.forEach(mp=>{ for(let i=0;i<mp.length;i+=3){ const x=3+mp[i]/99*62, y=3+(99-mp[i+1])/99*99; dots+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(3.2+mp[i+2]*.6).toFixed(1)}" opacity="${Math.min(.9,.22*mp[i+2]+.1).toFixed(2)}"/>`; } });
+  const ax=3+z.ax/99*62, ay=3+(99-z.ay)/99*99, pc=v=>Math.round(v/z.n*100);
+  const fid='rcb'+Math.random().toString(36).slice(2,7);
+  return `<div class="rc-heat"><svg viewBox="0 0 68 105" role="img" aria-label="Where her actions start, attacking upwards">
+    <defs><filter id="${fid}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>
+    <rect x="0" y="0" width="68" height="105" class="rc-hp"/>
+    <g filter="url(#${fid})" fill="#FF6A2B">${dots}</g>
+    <g class="rc-hl" fill="none"><rect x="3" y="3" width="62" height="99"/><line x1="3" y1="52.5" x2="65" y2="52.5"/><circle cx="34" cy="52.5" r="8"/><rect x="17" y="3" width="34" height="15"/><rect x="17" y="87" width="34" height="15"/><rect x="26" y="3" width="16" height="5"/><rect x="26" y="97" width="16" height="5"/></g>
+    <circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="2.6" class="rc-avg"><title>Average position of her actions</title></circle>
+  </svg>
+  <div class="rc-zones"><span class="hint">Attacking ↑ · ${Math.round(z.n)} actions from ${maps.length} match${maps.length===1?'':'es'}</span>
+    ${[['Final third',z.att],['Middle third',z.mid],['Own third',z.def]].map(([l,v])=>`<div class="rc-zb"><span>${l}</span><i style="--w:${pc(v)}%"></i><b>${pc(v)}%</b></div>`).join('')}
+    ${[['Left',z.left],['Centre',z.centre],['Right',z.right]].map(([l,v])=>`<div class="rc-zb"><span>${l}</span><i style="--w:${pc(v)}%"></i><b>${pc(v)}%</b></div>`).join('')}
+    <p class="hint">White dot: her average position.</p></div></div>`; }
+
+/* ---------- one player ---------- */
+function rcRenderProfile(el){
+  let B=rcBench(), a=B.byKey.get(viewArg), wide=false;
+  if(!a){ const B2=rcBench({comp:'all',season:'all'}); a=B2.byKey.get(viewArg); if(a){ B=B2; wide=true; } }
+  if(!a){ el.innerHTML=`<div class="wrap page"><button class="btn sm ghost" data-go="recruit">← Recruitment</button><p class="empty">This player is not in the uploaded reports.</p></div>`; return; }
+  if(rcUi.asFor!==a.key){ rcUi.asFor=a.key; rcUi.asGrp=''; }
+  const grp=rcUi.asGrp||a.grp, P=B.pool(grp), t=B.template(grp), sc=B.score(a,grp), cs=B.catScores(a,grp), pm=rcPerson(a.key), rel=rcRel(a.min);
+  const items=t.map(id=>{ const l=B.line(a,id,grp); return {label:l.m.l,pct:l.pct,val:rcFmt(l.m,l.raw),c:l.m.c}; });
+  const posTxt=Object.entries(a.posMin).sort((x,y)=>y[1]-x[1]).map(([p,m])=>`${p} ${Math.round(m)}′`).join(' · ');
+  const sim=B.similar(a,8), inCmp=rcUi.cmp.includes(a.key);
+  const sh=k=>{ const v=a.share[k]; return v&&v[1]>0?Math.round(v[0]/v[1]*100)+'%':'–'; };
+  const cats=RC.CATS.filter(([c])=>(c==='gk')===(grp==='GK')||(grp==='GK'&&['pass','inv'].includes(c)));
+  const tb=B.table(), ti=tb.findIndex(x=>x.team===a.team), tr=ti>=0?tb[ti]:null;
+  const teamCtx=tr?`<p class="rc-ctx">Her team: <b>${esc(tr.team)}</b> · ${ti+1}${['st','nd','rd'][ti]||'th'} of ${tb.length} in the uploaded matches · ${tr.w}W ${tr.d}D ${tr.l}L · goal difference ${tr.gd>0?'+':''}${(tr.gd/tr.p).toFixed(1)} per match. Players of strong teams usually have more attacking and fewer defensive actions.</p>`:'';
+  el.innerHTML=`<div class="wrap page rc-page rc-prof">
+    <div class="rc-back"><button class="btn sm ghost" data-go="recruit">← Recruitment</button></div>
+    <header class="rc-hero card">
+      <div class="rc-hero-main"><span class="eyebrow">${esc(rcGrpOf(a))} · ${esc(Object.keys(a.teams).join(', '))}</span><h1>${esc(a.name)}</h1>
+        <p class="hint">${esc(posTxt)}</p>
+        <div class="rc-kpis"><span><b>${a.mp}</b>matches</span><span><b>${Math.round(a.min)}</b>minutes</span><span><b>${a.s.g||0}</b>goals</span><span><b>${a.s.a||0}</b>assists</span>${a.grp==='GK'?`<span><b>${a.s.sav||0}</b>saves</span><span><b>${a.s.conc||0}</b>conceded</span>`:`<span><b>${(a.s.xg||0).toFixed(1)}</b>xG</span>`}</div>
+        <p class="rc-ctx"><span class="rc-rel ${rel[0]}">${rel[1]}</span> ${wide?'No minutes in the selected competition and season: compared with everyone in all uploaded reports.':`Compared with <b>${P.list.length} ${esc(P.label)}</b> (≥ ${B.ctx.minMin} min) in ${esc(rcScopeLabel(B))}${P.level!=='group'?` — too few ${esc(P.want)} yet`:''}.`}</p>
+        ${teamCtx}
+        <label class="rc-as">Compare as <select id="rcAs">${RC.GROUPS.map(g=>`<option value="${g}"${g===grp?' selected':''}>${esc(RC.GROUP_NAME[g])}${g===a.grp?' (her position)':''}</option>`).join('')}</select></label>
+      </div>
+      <div class="rc-hero-score" style="${rcTint(sc)}"><b>${sc==null?'–':Math.round(sc)}</b><span>Profile score</span><small>average percentile, ${t.length} key metrics</small></div>
+    </header>
+    <div class="rc-grid">
+      <section class="card"><div class="card-head"><h2>Percentiles</h2><span class="hint">vs ${esc(P.label)}</span></div>${rcPizza(items)}
+        <div class="rc-legend">${[...new Set(items.map(i=>i.c))].map(c=>`<span><i style="background:${RC_CATC[c]}"></i>${esc(RC.CAT_NAME[c])}</span>`).join('')}</div></section>
+      <section class="card rc-side">
+        <div class="card-head"><h2>Recruitment</h2></div>
+        <div class="rc-rec">
+          <label class="f">Status<select data-rcf="st">${RC_ST.map(([k,l])=>`<option value="${k}"${(pm.st||'')===k?' selected':''}>${l}</option>`).join('')}</select></label>
+          <label class="f">Born<input data-rcf="born" inputmode="numeric" maxlength="10" placeholder="e.g. 2010" value="${esc(pm.born||'')}"></label>
+          <div class="f"><span>Rating</span><div class="rc-stars" role="group" aria-label="Rating">${[1,2,3,4,5].map(i=>`<button data-rcrate="${i}" aria-pressed="${(pm.stars||0)>=i}" aria-label="${i} star${i>1?'s':''}">${(pm.stars||0)>=i?'★':'☆'}</button>`).join('')}</div></div>
+        </div>
+        <label class="f">Notes<textarea data-rcf="note" rows="4" placeholder="What you saw live, contacts, character, availability…">${esc(pm.note||'')}</textarea></label>
+        <div class="row-actions"><button class="btn sm${inCmp?' primary':''}" data-rccmp="${a.key}">${inCmp?'✓ In compare':'+ Compare'}</button>${inCmp&&rcUi.cmp.length>1?`<button class="btn sm ghost" data-rctab="cmp">Open compare</button>`:''}</div>
+        <div class="card-head"><h2>By category</h2></div>
+        <div class="rc-cats">${Object.entries(cs).map(([c,v])=>`<div class="rc-cat"><span>${esc(RC.CAT_NAME[c])}</span><i style="--w:${Math.round(v)}%;--c:${RC_CATC[c]}"></i><b>${Math.round(v)}</b></div>`).join('')}</div>
+        ${a.grp!=='GK'?`<div class="card-head"><h2>Share of her team</h2></div><p class="hint">Of her team's total, in the matches she played.</p>
+        <div class="stat-grid"><div class="stat"><b>${sh('xg')}</b><span>of team xG</span></div><div class="stat"><b>${sh('sh')}</b><span>of team shots</span></div><div class="stat"><b>${sh('kp')}</b><span>of key passes</span></div><div class="stat"><b>${sh('pas')}</b><span>of passes</span></div><div class="stat"><b>${sh('def')}</b><span>of def. actions</span></div></div>`:''}
+      </section>
+    </div>
+    ${a.maps.length?`<section class="card"><div class="card-head"><h2>Action map</h2><span class="hint">From the "Action Distribution" pitch in her reports</span></div>${rcHeat(a.maps)}</section>`:''}
+    <section class="card"><div class="card-head"><h2>All metrics</h2><span class="hint">Her numbers · ${esc(P.label)} average · percentile</span></div>
+      <div class="rc-mt">${cats.map(([c,cl])=>{ const ms=RC.METRICS.filter(m=>m.c===c&&(grp==='GK'||!m.gk)); const rows=ms.map(m=>B.line(a,m.id,grp)).filter(l=>l.raw!=null||l.avg!=null); if(!rows.length) return '';
+        return `<div class="rc-mt-c"><h3 style="--c:${RC_CATC[c]}">${esc(cl)}</h3>${rows.map(l=>`<div class="rc-mr" title="${esc(l.m.l)} — ${esc(rcUnit(l.m))}${l.m.note?' ('+esc(l.m.note)+')':''}${rcUi.shrink&&l.adj!=null&&l.raw!=null&&Math.abs(l.adj-l.raw)>0.005?' · after sample correction: '+rcFmt(l.m,l.adj):''}">
+          <span class="l">${esc(l.m.l)}${l.m.u==='p90'?' <small>/90</small>':''}</span><b>${rcFmt(l.m,l.raw)}</b><span class="avg">${rcFmt(l.m,l.avg)}</span>
+          <span class="rc-bar"><i style="--w:${l.pct==null?0:Math.max(2,Math.round(l.pct))}%;${l.pct==null?'':`--c:${l.pct>=50?'var(--res-w)':'var(--against)'}`}"></i></span><span class="p">${l.pct==null?'–':Math.round(l.pct)}</span></div>`).join('')}</div>`; }).join('')}</div></section>
+    <section class="card"><div class="card-head"><h2>Match by match</h2></div><div class="tbl-wrap"><table><thead><tr><th>Date</th><th class="name">Opponent</th><th>Res.</th><th class="name">Position</th><th>Min</th><th>G</th><th>A</th>${a.grp==='GK'?'<th>Saves</th><th>xSaves</th><th>Conc.</th><th>Pass %</th>':'<th>xG</th><th>Shots</th><th>Key p.</th><th>Passes</th><th>Pass %</th><th>Dribbles</th><th>Def. act.</th>'}<th></th></tr></thead><tbody>
+      ${a.log.map(x=>{ const s=x.s, res=x.us==null||x.them==null?'':(x.us>x.them?'W':x.us<x.them?'L':'D');
+        return `<tr><td>${esc(x.date)}</td><td class="name">${x.side==='away'?'at ':'vs '}${esc(x.opp||'?')}${Object.keys(a.teams).length>1?` <small class="hint">(${esc(x.team)})</small>`:''}</td><td>${res?`<span class="rc-res ${res}">${res}</span> ${x.us}–${x.them}`:'–'}</td><td class="name">${esc(x.pos)}</td><td>${s.min}</td><td>${s.g||0}</td><td>${s.a||0}</td>
+        ${a.grp==='GK'?`<td>${s.sav??'–'}</td><td>${s.xsav??'–'}</td><td>${s.conc??'–'}</td><td>${s.pasP!=null?Math.round(s.pasP)+'%':'–'}</td>`:`<td>${s.xg??0}</td><td>${s.sh??0}</td><td>${s.kp??0}</td><td>${s.pas??0}</td><td>${s.pasP!=null?Math.round(s.pasP)+'%':'–'}</td><td>${s.dr??0}</td><td>${s.def??0}</td>`}
+        <td><button class="btn sm ghost" data-rcpdf="${x.rid}">PDF</button></td></tr>`; }).join('')}</tbody></table></div></section>
+    ${sim.length?`<section class="card"><div class="card-head"><h2>Similar players</h2><span class="hint">Closest on the ${t.length} key metrics of her role</span></div>
+      <div class="rc-sim">${sim.map(x=>{ const s2=B.score(x.a); return `<button class="rc-simc" data-go="recruit" data-arg="${x.a.key}"><span class="rc-simp">${Math.round(x.sim)}%</span><span><b>${esc(x.a.name)}</b><small>${esc(x.a.grp)} · ${esc(x.a.team)} · ${Math.round(x.a.min)} min</small></span>${s2!=null?`<span class="rc-sc" style="${rcTint(s2)}">${Math.round(s2)}</span>`:''}</button>`; }).join('')}</div></section>`:''}
+  </div>`;
+}
+
+/* ---------- compare ---------- */
+function rcCmpHtml(B){
+  const all=rcBench({comp:'all',season:'all',minMin:0});
+  const ps=rcUi.cmp.map(k=>B.byKey.get(k)||null), missing=rcUi.cmp.filter((k,i)=>!ps[i]);
+  const list=ps.filter(Boolean);
+  const opts=B.players.filter(a=>!rcUi.cmp.includes(a.key)).sort((x,y)=>x.team.localeCompare(y.team)||x.name.localeCompare(y.name));
+  const byTeam={}; opts.forEach(a=>{ (byTeam[a.team]=byTeam[a.team]||[]).push(a); });
+  const pick=rcUi.cmp.length<3?`<select id="rcCmpAdd" aria-label="Add a player"><option value="">+ Add a player</option>${Object.entries(byTeam).map(([t,l])=>`<optgroup label="${esc(t)}">${l.map(a=>`<option value="${a.key}">${esc(a.name)} (${esc(a.grp)}, ${Math.round(a.min)}′)</option>`).join('')}</optgroup>`).join('')}</select>`:'';
+  const chips=rcUi.cmp.map((k,i)=>{ const a=ps[i]||all.byKey.get(k); return `<span class="tag" style="border-color:${RC_CMPC[i]}"><span class="dot" style="--c:${RC_CMPC[i]}"></span>${esc(a?a.name:'Unknown player')}<button class="x" data-rccmpx="${k}" aria-label="Remove">×</button></span>`; }).join('');
+  if(!list.length) return `<div class="rc-cmp-top">${chips}${pick}</div><p class="empty">Pick up to three players to compare them side by side${missing.length?' (the chosen players have no minutes in this competition and season)':''}.</p>`;
+  const grp=rcUi.cmpGrp&&RC.GROUPS.includes(rcUi.cmpGrp)?rcUi.cmpGrp:list[0].grp, t=B.template(grp), P=B.pool(grp);
+  const L=list.map(a=>t.map(id=>B.line(a,id,grp)));
+  const cats=RC.CATS.filter(([c])=>(c==='gk')===(grp==='GK')||(grp==='GK'&&['pass','inv'].includes(c)));
+  const row=(id)=>{ const ls=list.map(a=>B.line(a,id,grp)); if(ls.every(l=>l.raw==null)) return ''; const best=Math.max(...ls.map(l=>l.pct==null?-1:l.pct)), nBest=ls.filter(l=>l.pct!=null&&Math.abs(l.pct-best)<1e-9).length;
+    return `<tr><td class="name">${esc(ls[0].m.l)}${ls[0].m.u==='p90'?' <small class="hint">/90</small>':''}</td>${ls.map(l=>`<td style="${rcTint(l.pct)}" class="${l.pct!=null&&l.pct===best&&nBest===1&&list.length>1?'rc-best':''}">${rcFmt(l.m,l.raw)} <small>${l.pct==null?'':Math.round(l.pct)}</small></td>`).join('')}<td class="hint">${rcFmt(ls[0].m,ls[0].avg)}</td></tr>`; };
+  return `<div class="rc-cmp-top">${chips}${pick}<label class="rc-as">Benchmark as <select id="rcCmpGrp">${RC.GROUPS.map(g=>`<option value="${g}"${g===grp?' selected':''}>${esc(RC.GROUP_NAME[g])}</option>`).join('')}</select></label></div>
+    <p class="hint">Everyone compared with the same ${P.list.length} ${esc(P.label)} in ${esc(rcScopeLabel(B))}. Small numbers are percentiles.</p>
+    <div class="rc-grid"><section class="card">${rcRadar(L.map(ls=>ls.map(l=>l.pct)),t.map(id=>RC_SHORT[id]||id))}
+      <div class="rc-legend">${list.map((a,i)=>`<span><i style="background:${RC_CMPC[i]}"></i>${esc(a.name)} · ${Math.round(a.min)}′</span>`).join('')}</div></section>
+      <section class="card"><div class="card-head"><h2>Profile</h2></div><div class="rc-cmp-k">${list.map((a,i)=>{ const s=B.score(a,grp); return `<div style="--c:${RC_CMPC[i]}"><b>${esc(a.name)}</b><span class="hint">${esc(rcGrpOf(a))} · ${esc(a.team)}</span><span>${a.mp} matches · ${Math.round(a.min)} min · ${a.s.g||0} G · ${a.s.a||0} A</span><span class="rc-sc" style="${rcTint(s)}">Score <b>${s==null?'–':Math.round(s)}</b></span><button class="btn sm ghost" data-go="recruit" data-arg="${a.key}">Open profile</button></div>`; }).join('')}</div></section></div>
+    <div class="tbl-wrap"><table class="rc-cmpt"><thead><tr><th class="name">Metric</th>${list.map((a,i)=>`<th style="color:${RC_CMPC[i]}">${esc(a.name)}</th>`).join('')}<th>Group avg</th></tr></thead><tbody>
+      ${cats.map(([c,cl])=>{ const ids=RC.METRICS.filter(m=>m.c===c&&(grp==='GK'||!m.gk)).map(m=>m.id); const body=ids.map(row).join(''); return body?`<tr class="rc-cath"><td colspan="${list.length+2}">${esc(cl)}</td></tr>${body}`:''; }).join('')}
+    </tbody></table></div>`; }
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{ if(view!=='recruit') return; const g=s=>e.target.closest&&e.target.closest(s); let b;
+  if(b=g('[data-rctab]')){ rcUi.tab=b.dataset.rctab; rcUi.more=0; rcStoreUi(); if(viewArg) return go('recruit'); return renderRecruit(); }
+  if(g('[data-rchow]')){ rcUi.how=!rcUi.how; return renderRecruit(); }
+  if(g('[data-rcupx]')){ rcUi.up=null; return rcUpPaint(); }
+  if(b=g('[data-rcgrp]')){ rcUi.grp=b.dataset.rcgrp; rcUi.more=0; if(rcUi.set==='gk'&&rcUi.grp!=='GK'&&rcUi.grp!=='all') rcUi.set='role'; rcStoreUi(); return renderRecruit(); }
+  if(b=g('[data-rcset]')){ rcUi.set=b.dataset.rcset; rcStoreUi(); return renderRecruit(); }
+  if(b=g('[data-rcshow]')){ rcUi.show=b.dataset.rcshow; rcStoreUi(); return renderRecruit(); }
+  if(b=g('[data-rcsort]')){ const k=b.dataset.rcsort; if(rcUi.sort===k) rcUi.dir=-rcUi.dir; else { rcUi.sort=k; rcUi.dir=k==='name'||k==='pos'?1:-1; } rcStoreUi(); return renderRecruit(); }
+  if(g('[data-rcmore]')){ rcUi.more++; return renderRecruit(); }
+  if(b=g('[data-rcstar]')){ e.stopPropagation(); const k=b.dataset.rcstar, pm=rcPerson(k); rcSetPerson(k,{st:pm.st&&pm.st!=='no'?(pm.st==='watch'?'':pm.st):'watch'}); if(pm.st&&pm.st!=='watch'&&pm.st!=='no') toast('Change her status on her page.'); return renderRecruit(); }
+  if(b=g('[data-rcteam]')){ rcUi.team=b.dataset.rcteam; rcUi.tab='players'; rcUi.grp='all'; rcStoreUi(); return renderRecruit(); }
+  if(b=g('[data-rcpdf]')) return rcOpenPdf(b.dataset.rcpdf);
+  if(b=g('[data-rcdel]')){ rcUi.delAsk=b.dataset.rcdel; return renderRecruit(); }
+  if(g('[data-rcdelno]')){ rcUi.delAsk=null; return renderRecruit(); }
+  if(b=g('[data-rcdelok]')){ rcUi.delAsk=null; return rcDelete(b.dataset.rcdelok); }
+  if(b=g('[data-rcrate]')){ const k=viewArg, n=+b.dataset.rcrate, cur=rcPerson(k).stars||0; rcSetPerson(k,{stars:cur===n?n-1:n}); return renderRecruit(); }
+  if(b=g('[data-rccmp]')){ const k=b.dataset.rccmp; if(rcUi.cmp.includes(k)) rcUi.cmp=rcUi.cmp.filter(x=>x!==k); else { if(rcUi.cmp.length>=3) rcUi.cmp.shift(); rcUi.cmp.push(k); } rcStoreUi(); toast(rcUi.cmp.includes(k)?`Added to compare (${rcUi.cmp.length}/3).`:'Removed from compare.'); return renderRecruit(); }
+  if(b=g('[data-rccmpx]')){ rcUi.cmp=rcUi.cmp.filter(x=>x!==b.dataset.rccmpx); rcStoreUi(); return renderRecruit(); }
+  if((b=g('tr[data-rcp]'))&&!g('button,a,input,select')) return go('recruit',b.dataset.rcp);
+});
+document.addEventListener('change',e=>{ if(view!=='recruit') return; const t=e.target;
+  if(t.id==='rcFile'||t.id==='rcFile2'){ const f=[...t.files]; t.value=''; return rcUpload(f); }
+  if(t.dataset.rcs){ const k=t.dataset.rcs; rcUi[k]=t.type==='checkbox'?t.checked:(k==='minMin'&&t.value!=='auto'?+t.value:t.value); rcUi.more=0; rcStoreUi(); return renderRecruit(); }
+  if(t.id==='rcAs'){ rcUi.asGrp=t.value; return renderRecruit(); }
+  if(t.id==='rcCmpGrp'){ rcUi.cmpGrp=t.value; rcStoreUi(); return renderRecruit(); }
+  if(t.id==='rcCmpAdd'&&t.value){ if(!rcUi.cmp.includes(t.value)) rcUi.cmp.push(t.value); rcUi.cmp=rcUi.cmp.slice(-3); rcStoreUi(); return renderRecruit(); }
+  if(t.dataset.rccomp){ const v=t.value.trim()||'Other'; rcMeta.comp[t.dataset.rccomp]={v,upd:Date.now()}; rcMetaTouch(); rcBm=null; toast('Competition set to '+v+'.'); return; }
+  if(t.dataset.rcf==='st'){ rcSetPerson(viewArg,{st:t.value}); toast(t.value?'Status saved.':'Removed from the shortlist.'); return; }
+});
+document.addEventListener('input',e=>{ if(view!=='recruit') return; const t=e.target;
+  if(t.id==='rcQ'){ rcUi.q=t.value; rcUi.more=0; const pos=t.selectionStart; const b=$('#rcBody'); if(b){ b.innerHTML=rcPlayersHtml(rcBench()); const n=$('#rcQ'); if(n){ n.focus(); try{ n.setSelectionRange(pos,pos); }catch(x){} } } return; }
+  if(t.dataset.rcf==='born'||t.dataset.rcf==='note'){ rcSetPerson(viewArg,{[t.dataset.rcf]:t.value}); }
+});
+document.addEventListener('dragover',e=>{ if(view!=='recruit'||viewArg||!e.dataTransfer||![...(e.dataTransfer.types||[])].includes('Files')) return; e.preventDefault(); document.body.classList.add('rc-dragging'); });
+document.addEventListener('dragleave',e=>{ if(e.target===document.documentElement||!e.relatedTarget) document.body.classList.remove('rc-dragging'); });
+document.addEventListener('drop',e=>{ document.body.classList.remove('rc-dragging'); if(view!=='recruit'||viewArg||!e.dataTransfer||!e.dataTransfer.files||!e.dataTransfer.files.length) return; e.preventDefault(); rcUpload(e.dataTransfer.files); });
+
 /* ---------- meeting notes ----------
    One file per meeting: Data/meetings/<id>.json (folder or online storage), cached in this browser.
    Only the coach can read these: they never go to the player portal. */

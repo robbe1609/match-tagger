@@ -253,6 +253,20 @@ The **Meetings** tab keeps your meeting notes: staff meetings, talks with a play
 - A player's page in **Players** lists the meetings she was part of.
 - Meetings are saved in your storage (Data/meetings) and are only for you: they never go to the player portal.
 
+## Recruitment (SciSports reports)
+
+Benchmark players from other teams against the rest of their league, using the SciSports "Match Analysis – Player Version" PDFs.
+
+- **Upload:** **Recruitment** → **Upload reports**, or drop the PDFs on the page. You can pick many files at once. Each file holds one team's players. Upload the other team's version of the same match too: both teams then count, and possession can be worked out. Uploading the same report twice is detected and skipped.
+- **What is read:** every number on each player page (minutes, passing, chance creation, defending, goalkeeping) and the dots of the **Action Distribution** pitch. The competition (e.g. WU16) comes from the team names and the season from the date. You can change the competition per report under **Reports**.
+- **Players:** a table of every player with a colour per number: green above the average of her position group, red below. Filter by position, team or name, switch between metric groups (Key metrics, Shooting, Creating, Progressing, Passing, Defending…) and between per-90 values and percentiles. Click a column to sort. **Score** = her average percentile on the key metrics of her role.
+- **Player page:** percentile pizza, scores per category, all metrics next to the group average, her share of the team's xG, shots, key passes, passes and defensive actions, an action map of where she gets on the ball, her team's record, every match, the original PDFs and the most similar players. **Compare as** benchmarks her as another position (e.g. a centre midfielder as a defensive midfielder).
+- **Shortlist:** give a player a status (Watch list, Scout live, Target, Contacted, Not for us), a star rating, birth year and notes. ☆ in the table adds her to the watch list.
+- **Compare:** up to three players on one radar and in one table, all against the same position group.
+- **Teams:** a league table built from the uploaded matches, with how many reports each team has.
+- **How the benchmark works** (button on the page): everything per 90 minutes; percentages from total attempts; compared within the position group (widened to defenders / midfielders / attackers when a group has fewer than 8 players); a small-sample correction so a 12-minute cameo doesn't top the list; optional possession-adjusted defending. **Benchmark: at least** sets the minutes a player needs to be in the comparison: **Auto** picks 0, 90, 180 or 270 depending on how much data there is.
+- **Storage:** reports go to `Data/recruit/reports/`, the original PDFs to `Data/recruit/pdf/`, the shortlist to `Data/recruit/meta.json`. Only you can see them: nothing goes to the player portal. Each browser keeps a copy, so only new reports are downloaded.
+
 ## Lock screen
 
 With online storage, the site locks itself after **1 hour without activity** (no mouse, keyboard, touch or scrolling, and no video playing). It also locks when you open it again after more than an hour away. Unlock it with your storage password (`ADMIN_PASSWORD`).
