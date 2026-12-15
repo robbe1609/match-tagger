@@ -1805,18 +1805,100 @@ body.rc-dragging #view-recruit .rc-page{outline:3px dashed var(--accent);outline
   .rc-pz-l{font-size:14px}.rc-pz-v{font-size:14px}
   .rc-scope{padding:10px}.rc-scope .f{flex:1 1 130px}
 }
+
+/* ---------- Workspace switch + YouTube editor ---------- */
+.ws{position:relative;min-width:0}
+.ws-btn{cursor:pointer;border-radius:9px;padding:4px 6px!important;margin:-4px -6px}
+.ws-btn:hover{background:rgba(255,255,255,.07)}
+.ws-ic{display:inline-flex}
+.ws-car{width:12px!important;height:12px!important;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
+.ws-menu{position:absolute;left:-6px;top:calc(100% + 8px);z-index:70;background:var(--hero-card);border:1px solid var(--hero-line);border-radius:12px;padding:6px;min-width:250px;box-shadow:0 12px 32px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:2px}
+.ws-menu button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;background:none;border:0;border-radius:8px;padding:9px 12px 9px 30px;color:var(--hero-ink);text-align:left;position:relative}
+.ws-menu button:hover,.ws-menu button:focus-visible{background:rgba(255,255,255,.08)}
+.ws-menu button b{font-size:15px}.ws-menu button small{color:var(--hero-muted);font-size:12px}
+.ws-menu button[aria-checked="true"]::before{content:"✓";position:absolute;left:10px;top:9px;color:var(--hero-accent-text);font-weight:700}
+body:not(.ws-yt) .yt-only,body.ws-yt .fb-only{display:none!important}
+@media (min-width:1000px){ body.side-mini #wsName,body.side-mini .ws-car{display:none} }
+body.ws-yt{--hero-accent:#39FF88;--hero-accent-ink:#0B0E0D;--hero-accent-text:#39FF88}
+body.ws-yt .yt-only.btn.primary{background:#39FF88;border-color:#39FF88;color:#0B0E0D}
+#view-yt{--yt-acc:#1FAE5E;--yt-org:#E0782A}
+:root[data-theme="dark"] #view-yt{--yt-acc:#39FF88;--yt-org:#FF8A3D}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #view-yt{--yt-acc:#39FF88;--yt-org:#FF8A3D}}
+#view-yt .btn.primary{background:var(--yt-acc);border-color:var(--yt-acc);color:#0B0E0D}
+#view-yt textarea{border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:8px 10px;width:100%;resize:vertical;line-height:1.45}
+#view-yt textarea:focus,#view-yt input:focus,#view-yt select:focus{outline:2px solid var(--yt-acc);outline-offset:0;border-color:transparent}
+.yt-setup p{margin:0;max-width:62ch}
+.yt-new{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.yt-vrow{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 4px;text-align:left}
+.yt-vrow:hover{background:var(--surface-2)}
+.yt-vnum{font-family:var(--f-display);font-weight:800;font-size:26px;color:var(--yt-acc);min-width:34px}
+.yt-vmain{display:flex;flex-direction:column;flex:1;min-width:0}.yt-vmain b{font-size:16px}.yt-vmain small{color:var(--muted)}
+.yt-pill{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:2px 9px;white-space:nowrap;color:var(--muted)}
+.yt-pill.wait{border-color:var(--yt-org);color:var(--yt-org)}
+.yt-foot{display:flex;gap:8px;justify-content:flex-end}
+.yt-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.yt-title{flex:1;min-width:200px;font-family:var(--f-display);font-weight:800;font-size:30px;letter-spacing:.01em;border:1px solid transparent;background:none;border-radius:8px;padding:2px 8px}
+.yt-title:hover{border-color:var(--line)}
+.yt-saved{font-size:13px;color:var(--muted)}
+.yt-banner{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid var(--yt-org);border-radius:10px;padding:10px 12px;background:var(--surface)}
+.yt-steps{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.yt-steps button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px 6px 6px;font-weight:700}
+.yt-steps i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--surface-2);font-size:13px}
+.yt-steps .done i{background:var(--yt-acc);color:#0B0E0D}.yt-steps .now i{outline:2px solid var(--yt-acc)}
+.yt-steps .on{border-color:var(--ink)}
+.yt-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+.yt-main{display:flex;flex-direction:column;gap:18px;min-width:0}
+.yt-side{position:sticky;top:16px}
+@media (max-width:1100px){.yt-grid{grid-template-columns:1fr}.yt-side{position:static}}
+.yt-f{gap:6px}
+.yt-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.yt-acts.sm{gap:4px}
+.yt-row2{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.yt-slides{display:grid;grid-template-columns:230px minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:760px){.yt-slides{grid-template-columns:1fr}}
+.yt-list{display:flex;flex-direction:column;gap:6px}
+.yt-thumb{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px}
+.yt-thumb.on{border-color:var(--yt-acc);box-shadow:0 0 0 1px var(--yt-acc)}
+.yt-tn{font-family:var(--f-display);font-weight:800;color:var(--muted);min-width:18px;text-align:center}
+.yt-tv{flex:1;min-width:0;display:flex;flex-direction:column;background:#0B0E0D;color:#F2F4F3;border-radius:6px;padding:7px 9px;aspect-ratio:16/6;justify-content:center;border-left:3px solid #39FF88;overflow:hidden}
+.yt-tv b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.yt-tv small{font-size:11px;color:#8A9690}
+.yt-t-board{background:#14201A}.yt-t-clip,.yt-t-photo{border-left-color:#FF8A3D}
+.yt-dots{display:flex;flex-direction:column;gap:3px}.yt-dots i{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.yt-dots i.sc{background:var(--yt-org)}.yt-dots i.ok{background:var(--yt-acc)}.yt-dots i.au{background:#5DB4F0}
+.yt-add{justify-content:center}
+.yt-drop{border:2px dashed var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.yt-drop.over{border-color:var(--yt-acc)}
+.yt-drop img{max-height:320px;object-fit:contain;border-radius:6px;background:#000}
+.yt-dropl{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px;cursor:pointer;color:var(--muted)}.yt-dropl b{color:var(--ink)}
+.yt-srow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:14px;border-top:1px solid var(--line);padding-top:12px}
+.yt-srow.ok textarea{border-color:var(--yt-acc)}
+@media (max-width:760px){.yt-srow{grid-template-columns:1fr}}
+.yt-snote b{margin-left:6px}.yt-snote p{margin:6px 0 0;color:var(--muted);font-size:14px;white-space:pre-wrap}
+.yt-sbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}.yt-sbar .hint{flex:1}
+.yt-ok{display:flex;gap:5px;align-items:center;font-weight:600;font-size:14px}
+.yt-arow{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:8px 0;flex-wrap:wrap}.yt-arow b{flex:1;min-width:120px}.yt-arow audio{height:34px;max-width:100%}
+.yt-video{width:100%;border-radius:10px;background:#000}
+.yt-claude form{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.yt-rqs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.yt-rq{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}
+.yt-rq>div{display:flex;justify-content:space-between;gap:8px;align-items:center}.yt-rq b{font-size:14px}
+.yt-rq p{margin:0;font-size:14px;white-space:pre-wrap}.yt-rq .yt-reply{border-left:3px solid var(--yt-acc);padding-left:8px}
+.yt-rq small{color:var(--muted);font-size:12px}
+.yt-rq.done{opacity:.8}
+.yt-link{background:none;border:0;padding:0;color:inherit;text-decoration:underline;font-size:12px}
 </style>
 </head>
 <body>
 
 <nav class="nav side" aria-label="Main">
   <div class="side-top"><button class="side-burger" data-sidetoggle aria-label="Open the menu" aria-expanded="false" aria-controls="sideBody"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <button class="nav-brand" data-go="home" aria-label="Match Tagger overview"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="5.5" width="29" height="21" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16" y1="5.5" x2="16" y2="26.5" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="25" cy="16" r="3" fill="var(--hero-accent)"/></svg><span>Match Tagger</span></button><button class="btn primary sm side-newm" data-go="new" aria-label="New match">+ Match</button></div>
+  <div class="ws"><button class="nav-brand ws-btn" data-wsmenu aria-haspopup="menu" aria-expanded="false" aria-controls="wsMenu" title="Switch between Football and YouTube"><span class="ws-ic" id="wsIc"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="5.5" width="29" height="21" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16" y1="5.5" x2="16" y2="26.5" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="25" cy="16" r="3" fill="var(--hero-accent)"/></svg></span><span id="wsName">Football</span><svg class="ws-car" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></button>
+    <div class="ws-menu" id="wsMenu" role="menu" hidden><button role="menuitemradio" data-ws="football" aria-checked="true"><b>Football</b><small>Match Tagger: analyses, team, video</small></button><button role="menuitemradio" data-ws="youtube" aria-checked="false"><b>YouTube</b><small>Into the Half-Space: make videos with Claude</small></button></div></div><button class="btn primary sm side-newm fb-only" data-go="new" aria-label="New match">+ Match</button><button class="btn primary sm side-newm yt-only" data-ytnew aria-label="New video">+ Video</button></div>
   <div class="side-body" id="sideBody">
-  <button class="btn primary side-new" data-go="new" title="New match"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>New match</span></button>
+  <button class="btn primary side-new yt-only" data-ytnew title="New video"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>New video</span></button>
+  <button class="btn primary side-new fb-only" data-go="new" title="New match"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>New match</span></button>
   <div class="nav-links" id="sideLinks"></div>
   <div class="side-foot"><button class="sync" id="sync" data-od title="Your Match Tagger folder"><i></i><span>Opening folder…</span></button>
-    <button class="side-minib" data-navedit aria-label="Arrange the menu" title="Arrange the menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h7"/><circle cx="17" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg></button>
+    <button class="side-minib fb-only" data-navedit aria-label="Arrange the menu" title="Arrange the menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h7"/><circle cx="17" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg></button>
     <button class="side-minib" data-sidemini aria-label="Make the menu narrower" title="Make the menu narrower"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button></div>
   </div>
 </nav>
@@ -1840,6 +1922,7 @@ body.rc-dragging #view-recruit .rc-page{outline:3px dashed var(--accent);outline
 <section class="view" id="view-portal" hidden></section>
 <section class="view" id="view-team" hidden></section>
 <section class="view" id="view-new" hidden></section>
+<section class="view" id="view-yt" hidden></section>
 <section class="view" id="view-match" hidden>
 <div class="app">
   <header class="top">
@@ -1939,6 +2022,7 @@ body.rc-dragging #view-recruit .rc-page{outline:3px dashed var(--accent);outline
 <script src="cloud.js"></script>
 <script src="planner-engine.js"></script>
 <script src="recruit-engine.js"></script>
+<script src="youtube.js"></script>
 <script>var FSX=(function(){ var b=''; try{ b=localStorage.getItem('matchTagger.backend')||''; }catch(e){} return b==='cloud'?CLOUD:FOLDER; })();</script>
 <script>
 /* Lossless MP4/MOV clip cutter: copies original video + audio samples into a new MP4 (no re-encoding). */
@@ -3528,9 +3612,10 @@ function matchMin(t){ const c=matchClock(t); return c.phase==='pre'?null:c.secs/
 /* ---------- Router ---------- */
 let view='home', viewArg=null;
 const sessionFiles={};
-const VIEWS=['home','recruit','calendar','week','fixture','training','tactics','meetings','studio','presentations','entry','portal','matches','report','players','player','team','new','match'];
+const VIEWS=['yt','home','recruit','calendar','week','fixture','training','tactics','meetings','studio','presentations','entry','portal','matches','report','players','player','team','new','match'];
 function parseHash(){ let h=''; try{ h=(location.hash||'').slice(1); }catch(e){}
   if(/^(home|matches|players|team|new|calendar|tactics|portal|meetings|presentations|studio|recruit)$/.test(h)) return [h,null];
+  const yt=h.match(/^yt(?:-(.+))?$/); if(yt){ let a=null; try{ a=yt[1]?decodeURIComponent(yt[1]):null; }catch(e){} return ['yt',a]; }
   const w=h.match(/^week(?:-(\d{4}-W\d{2}))?$/); if(w) return ['week',w[1]||null];
   const tr=h.match(/^training-(\d{4}-\d{2}-\d{2})$/); if(tr) return ['training',tr[1]];
   const k=h.match(/^(match|report|player|fixture|tactics|entry|meetings|studio|presentations|recruit)-([A-Za-z0-9]+)$/); return k?[k[1],k[2]]:['home',null]; }
@@ -3547,7 +3632,10 @@ function go(v,arg){
   if(v==='tactics'){ if(arg&&tbBoards[arg]){ tbUi.cur=arg; tbStoreLocal(); } arg=tbCur().id; }
   if(v==='portal'&&view!=='portal'&&po.players) setTimeout(()=>poLoad(true),0);   // coming back: pick up new notes, players and replies
   if(view==='tactics'&&(v!=='tactics'||arg!==viewArg)){ tbUi.drag=null; tbUi.rename=false; if(v!=='tactics'||arg!==viewArg) tbUi.sel=null; }
-  if(!['match','report','player','fixture','week','training','tactics','entry','meetings','studio','presentations','recruit'].includes(v)) arg=null;
+  if(!['match','report','player','fixture','week','training','tactics','entry','meetings','studio','presentations','recruit','yt'].includes(v)) arg=null;
+  if(view==='yt'&&v!=='yt') YT.leave();
+  if(v!=='yt') ui.lastFootball=[v,arg]; else ui.lastYouTube=arg;
+  wsMark(v==='yt'?'youtube':'football');
   if(view==='training'&&(v!=='training'||arg!==viewArg)) plUi.attQ='';
   if(view==='fixture'&&(v!=='fixture'||arg!==viewArg)){ plUi.fxEdit=false; plUi.fxQ=''; ui.fxDel=null; }
   if(view==='match'&&v!=='match'){ V().pause(); stopClips(); ui.tray=null; ui.numBuf=''; }
@@ -3563,6 +3651,23 @@ function go(v,arg){
 }
 window.addEventListener('hashchange',()=>{ let h=''; try{ h=location.hash.slice(1); }catch(e){} if(ui.hashLock===h){ ui.hashLock=null; return; } const [v,a]=parseHash(); if(v!==view||a!==viewArg) go(v,a); });
 
+YT.host({go,toast,renderSideNav});
+/* ---- workspace switch (top left): Football = the match tagger, YouTube = the video editor ---- */
+const WS={football:{name:'Football'},youtube:{name:'YouTube'}};
+function wsMark(w){ document.body.classList.toggle('ws-yt',w==='youtube'); const n=document.getElementById('wsName'); if(n) n.textContent=WS[w].name;
+  document.querySelectorAll('[data-ws]').forEach(b=>b.setAttribute('aria-checked',b.dataset.ws===w?'true':'false')); try{ localStorage.setItem('matchTagger.workspace',w); }catch(e){} }
+function wsMenu(on){ const m=document.getElementById('wsMenu'), b=document.querySelector('[data-wsmenu]'); if(!m||!b) return; m.hidden=!on; b.setAttribute('aria-expanded',on?'true':'false'); if(on){ const c=m.querySelector('[aria-checked="true"]'); if(c) c.focus(); } }
+function wsSwitch(w){ wsMenu(false); if(w==='youtube'){ if(view!=='yt') go('yt',ui.lastYouTube||null); }
+  else if(view==='yt'){ const [v,a]=ui.lastFootball||['home',null]; go(v,a); } }
+document.addEventListener('click',e=>{ const g=s=>e.target.closest&&e.target.closest(s); let b;
+  if(g('[data-wsmenu]')){ const m=document.getElementById('wsMenu'); wsMenu(!!(m&&m.hidden)); return; }
+  if(b=g('[data-ws]')){ wsSwitch(b.dataset.ws); return; }
+  if(g('[data-ytnew]')){ sideOpen(false); YT.newVideo(); return; }
+  if(!g('#wsMenu')) wsMenu(false); });
+document.addEventListener('keydown',e=>{ const m=document.getElementById('wsMenu'); if(!m||m.hidden) return;
+  if(e.key==='Escape'){ wsMenu(false); const b=document.querySelector('[data-wsmenu]'); if(b) b.focus(); }
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); const it=[...m.querySelectorAll('[data-ws]')], i=it.indexOf(document.activeElement); it[(i+(e.key==='ArrowDown'?1:it.length-1))%it.length].focus(); } });
+
 /* ---- the left menu is built from settings.nav, so its order (and what is shown) can be changed ---- */
 const NAV_IC={"recruit": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"M15.5 15.5L20.5 20.5\"/><circle cx=\"10.5\" cy=\"9\" r=\"2\"/><path d=\"M7.3 13.8c.7-1.4 1.8-2.1 3.2-2.1s2.5.7 3.2 2.1\"/>", "calendar": "<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15\" rx=\"2\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/>", "week": "<rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"2\"/><path d=\"M9 4.5v15M15 4.5v15\"/>", "matches": "<path d=\"M5 19V11M10 19V6M15 19v-5M20 19V9\"/>", "studio": "<path d=\"M4 20l4-1 10-10-3-3L5 16z\"/><path d=\"M13 7l3 3\"/>", "presentations": "<rect x=\"3.5\" y=\"4\" width=\"17\" height=\"11\" rx=\"1.5\"/><path d=\"M12 15v5M8 20h8\"/>", "portal": "<circle cx=\"9\" cy=\"9\" r=\"3\"/><path d=\"M3.5 19c.8-3 2.9-4.5 5.5-4.5s4.7 1.5 5.5 4.5\"/><circle cx=\"17\" cy=\"8\" r=\"2.3\"/><path d=\"M16 13.2c2.3-.3 4 .9 4.6 3.3\"/>", "team": "<path d=\"M12 3l7 3v5c0 4.5-3 7.8-7 10-4-2.2-7-5.5-7-10V6z\"/>", "players": "<circle cx=\"12\" cy=\"8\" r=\"3.5\"/><path d=\"M5 20c1-4 3.6-6 7-6s6 2 7 6\"/>", "tactics": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M12 4v16\"/><circle cx=\"12\" cy=\"12\" r=\"2.6\"/>", "meetings": "<path d=\"M4 5h16v11H9l-5 4z\"/><path d=\"M8 9h8M8 12h5\"/>", "home": "<path d=\"M4 11l8-7 8 7v9h-5v-6H9v6H4z\"/>", "video": "<rect x=\"3\" y=\"5.5\" width=\"18\" height=\"13\" rx=\"2.5\"/><path d=\"M10.5 9.5v5l4.2-2.5z\" fill=\"currentColor\" stroke=\"none\"/>", "new": "<path d=\"M12 5v14M5 12h14\"/>"};
 const NAV_DEF={home:['Overview','Overview'],calendar:['Calendar','Calendar'],week:['Week','Week planner'],matches:['Analyses','Analyses'],studio:['Video editor','Video editor'],presentations:['Presentations','Presentations'],portal:['Portal','Player portal'],team:['Team','Team'],players:['Players','Players'],tactics:['Tactics','Tactics board'],meetings:['Meetings','Meetings'],recruit:['Recruitment','Recruitment'],video:['Video','Video']};
@@ -3572,6 +3677,7 @@ function navCfg(){ const c=(settings&&settings.nav)||{}, fix=(list,def)=>{ const
   return {top:fix(c.top,NAV_DEFAULT.top),video:fix(c.video,NAV_DEFAULT.video),hidden:(Array.isArray(c.hidden)?c.hidden:[]).filter(k=>NAV_DEF[k])}; }
 function navSave(c){ settings.nav=c; saveSettings(); renderSideNav(); }
 function renderSideNav(){ const el=document.getElementById('sideLinks'); if(!el) return; const c=navCfg(), hid=new Set(c.hidden);
+  if(view==='yt'){ el.innerHTML=YT.navHtml(viewArg); return; }
   const open=(()=>{ try{ return localStorage.getItem('matchTagger.navVideo')!=='0'; }catch(e){ return true; } })()||VIDEO_VIEWS.includes(navKey(view));
   if(ui.navEdit){
     const row=(k,list,i,n,inner)=>`<div class="se-row${hid.has(k)?' off':''}" draggable="true" data-sek="${k}" data-sel="${list}"><span class="se-grip" aria-hidden="true">⋮⋮</span>${navSvg(k)}<span class="se-l">${NAV_DEF[k][0]}</span>
@@ -3641,7 +3747,7 @@ document.addEventListener('click',e=>{ const g=s=>e.target.closest&&e.target.clo
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.body.classList.contains('side-open')) sideOpen(false); });
 document.body.classList.add('has-side');
 try{ if(localStorage.getItem('matchTagger.sideMini')) document.body.classList.add('side-mini'); if(localStorage.getItem('matchTagger.navVideo')==='0') sideGrp(false); }catch(e){}
-function renderView(){ const f={recruit:renderRecruit,presentations:renderPresentations,studio:renderStudio,meetings:renderMeetings,portal:renderPortal,entry:renderEntry,tactics:renderTactics,training:renderTraining,calendar:renderCalendar,week:renderWeek,fixture:renderFixture,home:renderHome,matches:renderMatches,report:renderReport,players:renderPlayers,player:renderPlayer,team:renderTeam,new:renderNew}[view]; if(f) f(); }
+function renderView(){ const f={yt:()=>YT.render(viewArg),recruit:renderRecruit,presentations:renderPresentations,studio:renderStudio,meetings:renderMeetings,portal:renderPortal,entry:renderEntry,tactics:renderTactics,training:renderTraining,calendar:renderCalendar,week:renderWeek,fixture:renderFixture,home:renderHome,matches:renderMatches,report:renderReport,players:renderPlayers,player:renderPlayer,team:renderTeam,new:renderNew}[view]; if(f) f(); }
 function watchEvent(mid,eid){ const m=store[mid]; const e=m&&m.events.find(x=>x.id===eid); if(!e) return; ui.pendingSeek=e.t-leadOf(e); go('match',mid); if(hasVideo()){ ui.pendingSeek=null; seek(e.t-leadOf(e)); } else toast('Load the video for this match to watch the moment.'); }
 
 const IC={
@@ -8170,7 +8276,7 @@ nameOrderRevert(true); syncLinkedNames(true);
 linkAll();
 if(settings.ui&&settings.ui.pre!=null) ui.pre=+settings.ui.pre; if(settings.ui&&settings.ui.post!=null) ui.post=+settings.ui.post;
 renderAll();
-{ const [hv,ha]=parseHash(); go(hv,ha); }
+{ let [hv,ha]=parseHash(); let h0=''; try{ h0=location.hash.slice(1); if(!h0&&localStorage.getItem('matchTagger.workspace')==='youtube') hv='yt'; }catch(e){} go(hv,ha); }
 (async()=>{
   let st='unsupported'; try{ st=await FSX.init(); }catch(e){ console.error(e); }
   if(st==='granted'&&FSX.kind==='cloud'&&isLocked()){ try{ localStorage.setItem(LK_ON,'1'); }catch(e){} setSync('signedout'); renderGate('lock'); }

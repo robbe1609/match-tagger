@@ -311,3 +311,15 @@ When a new version of `storage-service/worker.js` comes with an update (version 
 | Download opens the video in a tab instead of saving it | Your storage service is still version 1. Update it (see *Updating the storage service*). |
 | Upload stopped | Click **Try again** in the upload list, or choose the same file again. |
 | "Not logged in" at the top right | Your 30 days are over or the password changed. Click it and log in again. Your work in this browser is kept and saved online after you log in. |
+
+## YouTube workspace
+
+The switch at the top left of the menu (**Football** / **YouTube**) opens a second part of the site: a video editor for the *Into the Half-Space* YouTube channel. Use Chrome or Edge on a computer.
+
+1. Switch to **YouTube** and pick your videos folder once (for example `Videos\into-the-half-space`).
+2. **New video**: give it a working title. Fill in the brief.
+3. **Slides**: one slide per moment, with what to show and what the narration should say. Drop a screenshot or sketch on a slide if it helps.
+4. Ask Claude for the next step (plan the slides, write the script, record the voiceover, build the video). The request is saved in the video's `project.json`, and a message is copied for you to paste in the Claude project chat. Claude's work appears on the page by itself.
+5. Edit and approve the script per slide, then send it to the voice recording.
+
+The file format is described in `youtube/FORMAT.md`.
