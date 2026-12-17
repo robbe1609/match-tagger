@@ -69,3 +69,34 @@ If Robbe has unsaved edits at that moment he gets a choice: load Claude's versio
    - `video`: build the video into `output/` and set `output`.
 3. Claude sets the request to `done`, writes a short `reply`, and moves `stage` on.
    Keep the rest of the file exactly as it was (Robbe may have edited it).
+
+## Shorts
+
+A project can also be a YouTube Short. Pick **Short (vertical, 30 to 45 s)** under *Format*
+when creating it. The folder gets `short-` in its name (`07-short-32-goals-one-gap`) and the
+file has two differences:
+
+```jsonc
+{
+  "kind": "short",                       // missing = a normal long video
+  "brief": {
+    "idea": "",                          // the ONE idea
+    "series": "THE GAP",                 // THE GAP | SPOT IT | ROLE IN 30 | WEEKEND IN ONE MOVE | COACH'S EYE
+    "hook": "32 GOALS CONCEDED / ONE GAP", // hook text on screen, max 6 words, "/" = new line
+    "related": "",                       // the long video the Short links to
+    "length": "30 to 45 seconds", "sources": "", "notes": ""
+  },
+  "slides": [ /* 4 beats: Hook (0 to 2 s), Set-up, The move, Lesson and loop */ ]
+}
+```
+
+How Claude handles a Short:
+
+- `script`: 100 to 120 words in total (the voice reads about 2.9 words a second). The first
+  sentence is the hook; the last line leads back into the first so the Short loops.
+- `voice`: one ElevenLabs take for the whole Short (same voice and speed as the long videos),
+  saved as `audio/voice.mp3`, with word timings in `audio/words.json`.
+- `video`: Claude turns the beats into a `short.toml` for the vertical Shorts maker
+  (`shorts/` in the Claude project files, see its README), renders `output/<id>.mp4`
+  (1080 x 1920) plus `output/<id>_thumbnail.png`, and sets `output`.
+
