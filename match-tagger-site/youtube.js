@@ -9,6 +9,7 @@
      <video-id>/images/        pictures you drop on a slide
      <video-id>/audio/         voiceover per slide (written by Claude)
      <video-id>/output/        the finished video (written by Claude)
+   A video can also be a Short (kind "short"): vertical, 30 to 45 seconds, 4 beats instead of many slides.
    Claude reads and writes the same project.json. The page checks the file every few seconds,
    so Claude's script, audio and video show up here by themselves. See youtube/FORMAT.md. */
 const YT=(function(){
@@ -19,6 +20,10 @@ const YT=(function(){
   const TYPES=[['title','Title card'],['board','Tactics board'],['data','Data card'],['clip','Clip / screenshot'],['photo','Player photo'],['text','Text / quote']];
   const KINDS={slides:'Plan the slides from my brief',script:'Write the script',voice:'Record the voiceover',video:'Build the video',note:'Question or feedback'};
   const TABS=[['brief','Brief'],['slides','Slides'],['script','Script'],['voice','Voice & video']];
+  // Shorts: vertical 1080x1920, 30 to 45 seconds, one idea. Claude builds them with the Shorts maker (shorts/README.md in the project files).
+  const SERIES=['THE GAP','SPOT IT','ROLE IN 30','WEEKEND IN ONE MOVE',"COACH'S EYE"];
+  const isShort=d=>!!d&&d.kind==='short';
+  const spoken=(d,n)=>n/(isShort(d)?2.9:2.4);   // seconds for n words at the voice's pace
   let root=null, state='init', list=null, listErr='', cur=null, pollT=null, saveT=null, busy=false;
   const urls={};
   // the main app lives in its own closure; it hands us go(), toast() and renderSideNav() via YT.host()
@@ -64,27 +69,35 @@ const YT=(function(){
     const out=[], other=[];
     for await (const [name,h] of root.entries()){
       if(h.kind!=='directory'||name.startsWith('.')) continue;
-      try{ const {data,mtime}=await readJson(h); out.push({id:name,title:data.title||name,stage:data.stage||'brief',slides:(data.slides||[]).length,open:(data.requests||[]).filter(r=>r.status!=='done').length,mtime}); }
+      try{ const {data,mtime}=await readJson(h); out.push({id:name,title:data.title||name,kind:data.kind||'video',stage:data.stage||'brief',slides:(data.slides||[]).length,open:(data.requests||[]).filter(r=>r.status!=='done').length,mtime}); }
       catch(e){ other.push(name); }
     }
     out.sort((a,b)=>b.id.localeCompare(a.id,undefined,{numeric:true}));
     list=out; list.other=other; listErr='';
   }
-  function blank(id,title){
+  function blank(id,title,kind){
     const s=(t,type,visual,sayIt)=>({id:rid('s'),title:t,type,visual:visual||'',say:sayIt||'',script:'',scriptStatus:'empty',image:'',audio:'',duration:null});
+    if(kind==='short') return {format:FORMAT,kind:'short',id,title,stage:'brief',createdAt:Date.now(),updatedAt:Date.now(),
+      brief:{idea:'',series:SERIES[0],hook:'',related:'',audience:'',length:'30 to 45 seconds',sources:'',notes:''},
+      voice:{...DEFAULT_VOICE},
+      slides:[s('Hook (0 to 2 s)','board','The board is already moving. Hook text on top, max 6 words.','The claim in one sentence.'),
+        s('Set-up','board','Who and where: the shape, ring the key player.',''),
+        s('The move','board','The run (dashed) and the pass (solid); the gap lights up. Something new every 2 to 3 seconds.',''),
+        s('Lesson and loop','text','Freeze, one big statement, then back to the opening frame.','The lesson in one sentence, and a last line that leads back into the first.')],
+      requests:[],output:''};
     return {format:FORMAT,id,title,stage:'brief',createdAt:Date.now(),updatedAt:Date.now(),
       brief:{idea:'',angle:'',audience:'',length:'8 to 10 minutes',sources:'',notes:''},
       voice:{...DEFAULT_VOICE},
       slides:[s('Hook','title','',''),s('Title','title','Channel title card with the video title',''),s('Outro','text','Subscribe card','')],
       requests:[],output:''};
   }
-  async function create(title){
+  async function create(title,kind){
     title=String(title||'').trim(); if(!title){ say('Give the video a working title first.'); return; }
     if(!list) await scan();
     const nums=[...list.map(v=>v.id),...(list.other||[])].map(n=>+((n.match(/^(\d+)-/)||[])[1]||0));
-    const n=String(Math.max(0,...nums)+1).padStart(2,'0'), id=n+'-'+slug(title);
+    const n=String(Math.max(0,...nums)+1).padStart(2,'0'), id=n+'-'+(kind==='short'?'short-':'')+slug(title);
     const dir=await root.getDirectoryHandle(id,{create:true});
-    await writeFile(dir,'project.json',JSON.stringify(blank(id,title),null,2));
+    await writeFile(dir,'project.json',JSON.stringify(blank(id,title,kind),null,2));
     list=null; go('yt',id);
   }
   async function open(id){
@@ -161,10 +174,10 @@ const YT=(function(){
   }
   const STAGE={brief:'Brief',slides:'Slides',script:'Script',voice:'Voice',video:'Video',done:'Published'};
   function listHtml(){
-    const rows=list.map(v=>`<button class="yt-vrow" data-go="yt" data-arg="${E(v.id)}"><span class="yt-vnum">${E((v.id.match(/^\d+/)||[''])[0])}</span><span class="yt-vmain"><b>${E(v.title)}</b><small>${v.slides} slide${v.slides===1?'':'s'} · edited ${ago(v.mtime)}</small></span>${v.open?`<span class="yt-pill wait">${v.open} for Claude</span>`:''}<span class="yt-pill">${E(STAGE[v.stage]||v.stage)}</span></button>`).join('');
+    const rows=list.map(v=>`<button class="yt-vrow" data-go="yt" data-arg="${E(v.id)}"><span class="yt-vnum">${E((v.id.match(/^\d+/)||[''])[0])}</span><span class="yt-vmain"><b>${E(v.title)}${v.kind==='short'?' <span class="yt-pill yt-short">Short</span>':''}</b><small>${v.slides} slide${v.slides===1?'':'s'} · edited ${ago(v.mtime)}</small></span>${v.open?`<span class="yt-pill wait">${v.open} for Claude</span>`:''}<span class="yt-pill">${E(STAGE[v.stage]||v.stage)}</span></button>`).join('');
     const other=(list.other||[]).length?`<p class="hint">Folders without a project file (made before this editor): ${list.other.map(E).join(', ')}</p>`:'';
-    return `<div class="wrap page"><header class="page-head"><div><span class="eyebrow">YouTube · ${E(root.name)}</span><h1>Videos</h1><p>${list.length} video${list.length===1?'':'s'}. Plan a video on slides, then build it together with Claude.</p></div></header>
-      <section class="card"><form class="yt-new" data-ynewform><div class="field" style="flex:1"><label for="ytNewTitle">New video – working title</label><input id="ytNewTitle" placeholder="Why Arsenal's left side keeps scoring" autocomplete="off"></div><button class="btn primary" type="submit">Create video</button></form></section>
+    return `<div class="wrap page"><header class="page-head"><div><span class="eyebrow">YouTube · ${E(root.name)}</span><h1>Videos</h1><p>${list.length} video${list.length===1?'':'s'}. Plan a video or a Short on slides, then build it together with Claude.</p></div></header>
+      <section class="card"><form class="yt-new" data-ynewform><div class="field" style="flex:1"><label for="ytNewTitle">New video – working title</label><input id="ytNewTitle" placeholder="Why Arsenal's left side keeps scoring" autocomplete="off"></div><div class="field"><label for="ytNewKind">Format</label><select id="ytNewKind"><option value="video">Long video (16:9)</option><option value="short">Short (vertical, 30 to 45 s)</option></select></div><button class="btn primary" type="submit">Create</button></form></section>
       <section class="card">${listErr?`<p class="hint">${E(listErr)}</p>`:''}${rows||'<div class="empty">No videos yet. Give your first one a working title above.</div>'}${other}<div class="yt-foot"><button class="btn sm ghost" data-yrefresh>Refresh</button><button class="btn sm ghost" data-ypick>Use another folder</button></div></section></div>`;
   }
   function stepper(d){
@@ -176,7 +189,7 @@ const YT=(function(){
     const keep=document.activeElement&&document.activeElement.id&&v.contains(document.activeElement)?{id:document.activeElement.id,s:document.activeElement.selectionStart,e:document.activeElement.selectionEnd}:null;
     v.innerHTML=`<div class="wrap page yt-page">
       <header class="yt-head"><button class="btn sm ghost" data-go="yt">← All videos</button>
-        <input class="yt-title" id="ytTitle" data-yf="title" value="${E(d.title)}" aria-label="Video title"><span class="yt-saved" id="ytSaved">${cur.dirty?'Saving…':'Saved'}</span></header>
+        <input class="yt-title" id="ytTitle" data-yf="title" value="${E(d.title)}" aria-label="Video title">${isShort(d)?'<span class="yt-pill yt-short">Short 9:16</span>':''}<span class="yt-saved" id="ytSaved">${cur.dirty?'Saving…':'Saved'}</span></header>
       <div id="ytBanner"></div>
       ${stepper(d)}
       <div class="yt-grid"><div class="yt-main">${tabHtml()}</div><aside class="yt-side">${claudeHtml()}</aside></div></div>`;
@@ -188,6 +201,14 @@ const YT=(function(){
   const ta=(id,f,val,ph,rows)=>`<textarea id="${id}" data-yf="${f}" rows="${rows||3}" placeholder="${E(ph)}">${E(val)}</textarea>`;
   function briefHtml(){ const b=cur.data.brief;
     const fld=(k,l,ph,rows)=>`<div class="field yt-f"><label for="ytb_${k}">${l}</label>${ta('ytb_'+k,'brief.'+k,b[k],ph,rows)}</div>`;
+    if(isShort(cur.data)) return `<section class="card"><div class="card-head"><h2>Brief</h2><span class="hint">One idea, 30 to 45 seconds, a hook in the first second.</span></div>
+      ${fld('idea','The one idea','Santos jumps to press and nobody covers behind him: the gap Palace scored through',2)}
+      <div class="yt-row2"><div class="field"><label for="ytb_series">Series</label><select id="ytb_series" data-yf="brief.series">${SERIES.map(x=>`<option${b.series===x?' selected':''}>${E(x)}</option>`).join('')}</select></div>
+        <div class="field"><label for="ytb_hook">Hook on screen (max 6 words)</label><input id="ytb_hook" data-yf="brief.hook" value="${E(b.hook)}" placeholder="32 GOALS CONCEDED / ONE GAP"></div></div>
+      <div class="field yt-f"><label for="ytb_related">Linked long video</label><input id="ytb_related" data-yf="brief.related" value="${E(b.related)}" placeholder="02 Man United's midfield struggles"></div>
+      ${fld('sources','Moment, board or data to use','Board from video 2, Palace first goal, 32 goals conceded after 15 games',3)}
+      ${fld('notes','Anything else','Names to pronounce, the loop line, things to avoid',2)}
+      <div class="yt-acts"><button class="btn primary" data-yask="script">Ask Claude to write the Short</button><button class="btn" data-ytab="slides">I'll plan the beats myself →</button></div></section>`;
     return `<section class="card"><div class="card-head"><h2>Brief</h2><span class="hint">Tell Claude what the video is about. Rough notes are fine.</span></div>
       ${fld('idea','The idea','Why Manchester United are struggling, from a tactical point of view',2)}
       ${fld('angle','Your angle / thesis','What do you want viewers to understand by the end?',3)}
@@ -211,16 +232,16 @@ const YT=(function(){
   function scriptHtml(){ const d=cur.data, tot=d.slides.reduce((n,s)=>n+words(s.script),0), ok=d.slides.filter(s=>s.scriptStatus==='approved').length;
     const rows=d.slides.map((s,i)=>`<div class="yt-srow${s.scriptStatus==='approved'?' ok':''}"><div class="yt-snote"><span class="yt-tn">${i+1}</span><b>${E(s.title||'Untitled')}</b>${s.say?`<p>${E(s.say)}</p>`:'<p class="hint">No notes for the narration.</p>'}</div>
       <div class="yt-stext"><textarea id="ytsc_${s.id}" data-yscript="${s.id}" rows="${Math.max(3,Math.ceil((s.script||'').length/75))}" placeholder="Claude writes this. You can also type it yourself.">${E(s.script)}</textarea>
-      <div class="yt-sbar"><span class="hint">${words(s.script)} words · ~${mmss(words(s.script)/2.4)}</span><label class="yt-ok"><input type="checkbox" data-yapprove="${s.id}" ${s.scriptStatus==='approved'?'checked':''} ${s.script?'':'disabled'}> Approved</label><button class="btn sm ghost" data-yredo="${s.id}" ${s.script?'':'disabled'}>Ask Claude to rewrite…</button></div></div></div>`).join('');
-    return `<section class="card"><div class="card-head"><h2>Script</h2><span class="hint">${tot} words · about ${mmss(tot/2.4)} spoken · ${ok}/${d.slides.length} approved</span></div>${rows||'<div class="empty">Add slides first.</div>'}
+      <div class="yt-sbar"><span class="hint">${words(s.script)} words · ~${mmss(spoken(d,words(s.script)))}</span><label class="yt-ok"><input type="checkbox" data-yapprove="${s.id}" ${s.scriptStatus==='approved'?'checked':''} ${s.script?'':'disabled'}> Approved</label><button class="btn sm ghost" data-yredo="${s.id}" ${s.script?'':'disabled'}>Ask Claude to rewrite…</button></div></div></div>`).join('');
+    return `<section class="card"><div class="card-head"><h2>Script</h2><span class="hint">${tot} words · about ${mmss(spoken(d,tot))} spoken${isShort(d)?' (aim for 100 to 120 words)':''} · ${ok}/${d.slides.length} approved</span></div>${rows||'<div class="empty">Add slides first.</div>'}
       <div class="yt-acts"><button class="btn" data-yask="script">Ask Claude to (re)write the script</button><button class="btn" data-yapproveall>Approve all</button><button class="btn primary" data-yask="voice">Send the script to the voice recording</button></div></section>`; }
   function voiceHtml(){ const d=cur.data, vo=d.voice;
     const rows=d.slides.map((s,i)=>`<div class="yt-arow"><span class="yt-tn">${i+1}</span><b>${E(s.title||'Untitled')}</b>${s.audio?`<audio controls preload="none" data-ymedia="${E(s.audio)}"></audio>`:`<span class="hint">${s.scriptStatus==='approved'?'Waiting for the recording':'Script not approved yet'}</span>`}</div>`).join('');
     return `<section class="card"><div class="card-head"><h2>Voice</h2><span class="hint">ElevenLabs, recorded by Claude in one consistent pass</span></div>
       <div class="yt-row2"><div class="field"><label for="ytv_speed">Speed</label><input id="ytv_speed" type="number" step="0.01" min="0.7" max="1.2" data-yf="voice.speed" value="${E(vo.speed)}"></div><div class="field"><label for="ytv_id">Voice ID</label><input id="ytv_id" data-yf="voice.id" value="${E(vo.id)}"></div></div>
       ${rows}<div class="yt-acts"><button class="btn primary" data-yask="voice">Record the voiceover</button></div></section>
-      <section class="card"><div class="card-head"><h2>Video</h2></div>${d.output?`<video controls preload="metadata" data-ymedia="${E(d.output)}" class="yt-video"></video><p class="hint">${E(cur.id)}/${E(d.output)}</p>`:'<div class="empty">No video yet. Claude builds it once the voiceover is done.</div>'}
-      <div class="yt-acts"><button class="btn primary" data-yask="video">${d.output?'Rebuild the video':'Build the video'}</button></div></section>`; }
+      <section class="card"><div class="card-head"><h2>${isShort(d)?'Short':'Video'}</h2></div>${d.output?`<video controls preload="metadata" data-ymedia="${E(d.output)}" class="yt-video${isShort(d)?' yt-vertical':''}"></video><p class="hint">${E(cur.id)}/${E(d.output)}</p>`:'<div class="empty">No video yet. Claude builds it once the voiceover is done.</div>'}
+      <div class="yt-acts"><button class="btn primary" data-yask="video">${d.output?'Rebuild the ':'Build the '}${isShort(d)?'Short':'video'}</button></div></section>`; }
   function claudeHtml(){ const rq=cur.data.requests, open=rq.filter(r=>r.status!=='done');
     const item=r=>`<li class="yt-rq ${E(r.status)}"><div><b>${E(KINDS[r.kind]||r.kind)}</b><span class="yt-pill ${r.status==='done'?'':'wait'}">${r.status==='done'?'Done':r.status==='working'?'Claude is on it':'Waiting for Claude'}</span></div>${r.note?`<p>${E(r.note)}</p>`:''}${r.reply?`<p class="yt-reply">${E(r.reply)}</p>`:''}<small>${ago(r.at)}${r.status!=='done'?` · <button class="yt-link" data-ycopy="${r.id}">copy message</button> · <button class="yt-link" data-ycancel="${r.id}">cancel</button>`:''}</small></li>`;
     return `<section class="card yt-claude"><div class="card-head"><h2>Claude</h2>${open.length?`<span class="yt-pill wait">${open.length} open</span>`:''}</div>
@@ -241,13 +262,13 @@ const YT=(function(){
       if(t.dataset.yf){ let v=t.value; if(t.type==='number') v=+v||0; setPath(cur.data,t.dataset.yf,v); touch(); return; }
       if(t.dataset.ys){ const s=slide(); if(!s) return; s[t.dataset.ys]=t.value; touch(); if(t.dataset.ys==='title'||t.dataset.ys==='type'){ const th=el().querySelector(`[data-ysel="${s.id}"]`); if(th) th.outerHTML=slideCard(s,cur.data.slides.indexOf(s)); } return; }
       if(t.dataset.yscript){ const s=cur.data.slides.find(x=>x.id===t.dataset.yscript); if(!s) return; s.script=t.value; s.scriptStatus=t.value.trim()?'edited':'empty';
-        const bar=t.parentNode.querySelector('.yt-sbar .hint'); if(bar) bar.textContent=words(s.script)+' words · ~'+mmss(words(s.script)/2.4); const ok=t.parentNode.querySelector('[data-yapprove]'); if(ok){ ok.checked=false; ok.disabled=!s.script; } t.closest('.yt-srow').classList.remove('ok'); touch(); } });
+        const bar=t.parentNode.querySelector('.yt-sbar .hint'); if(bar) bar.textContent=words(s.script)+' words · ~'+mmss(spoken(cur.data,words(s.script))); const ok=t.parentNode.querySelector('[data-yapprove]'); if(ok){ ok.checked=false; ok.disabled=!s.script; } t.closest('.yt-srow').classList.remove('ok'); touch(); } });
     document.addEventListener('change',e=>{ const t=e.target; if(!cur||!el()||!el().contains(t)) return;
       if(t.dataset.ys==='type'){ const s=slide(); if(s){ s.type=t.value; touch(); } return; }
       if(t.matches('[data-yimg]')&&t.files[0]){ setImage(t.files[0]); return; }
       if(t.dataset.yapprove){ const s=cur.data.slides.find(x=>x.id===t.dataset.yapprove); if(!s) return; s.scriptStatus=t.checked?'approved':'edited'; t.closest('.yt-srow').classList.toggle('ok',t.checked); touch(); } });
     document.addEventListener('submit',e=>{ const f=e.target; if(!el()||!el().contains(f)) return;
-      if(f.matches('[data-ynewform]')){ e.preventDefault(); create(document.getElementById('ytNewTitle').value).catch(err=>{ console.warn(err); say('Could not create the video folder.'); }); }
+      if(f.matches('[data-ynewform]')){ e.preventDefault(); create(document.getElementById('ytNewTitle').value,(document.getElementById('ytNewKind')||{}).value).catch(err=>{ console.warn(err); say('Could not create the video folder.'); }); }
       if(f.matches('[data-ynoteform]')){ e.preventDefault(); const n=document.getElementById('ytNote'); if(!n.value.trim()) return n.focus(); ask('note',n.value); } });
     document.addEventListener('click',e=>{ const g=s=>e.target.closest&&e.target.closest(s); let b;
       if(!el()||!el().contains(e.target)) return;
