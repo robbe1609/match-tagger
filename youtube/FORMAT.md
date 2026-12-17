@@ -1,8 +1,10 @@
 # YouTube workspace: the project file
 
 The **YouTube** side of Match Tagger (switch at the top left) is a video editor for the
-*Into the Half-Space* channel. Robbe plans a video on slides, and Claude writes the
-script, records the voiceover and builds the video. Both work on the same file.
+*Into the Half-Space* channel. Since the hands-on overhaul (December 2026) Robbe can make a
+long video completely by himself in the browser: graphics, his own voice turned into the
+narrator, and the MP4 export. See [HANDS-ON.md](HANDS-ON.md) for the walkthrough. Claude can
+still help through requests on the same file.
 
 ## Where it lives
 
@@ -100,3 +102,45 @@ How Claude handles a Short:
   (`shorts/` in the Claude project files, see its README), renders `output/<id>.mp4`
   (1080 x 1920) plus `output/<id>_thumbnail.png`, and sets `output`.
 
+
+## Hands-on fields (format `into-the-half-space/video@2`)
+
+Long videos made since the overhaul carry the graphics and the voice in the file too. All
+fields are optional; an older `@1` file still opens.
+
+```jsonc
+{
+  "format": "into-the-half-space/video@2",
+  "teams": { "us": { "name": "Man United", "color": "#DA291C" }, "them": { "name": "Opponent", "color": "#E8ECEA" } },
+  "voice": {
+    "id": "y9g5VYlYOY31Ojp1bRqg", "speed": 0.97,
+    "pronounce": [{ "name": "Tielemans", "tts": "Teelemans" }]   // written name -> what the narrator reads
+  },
+  "slides": [{
+    // ...the @1 fields, plus:
+    "graphics": [ { "kind": "card", "items": [] } ],   // board | card | shot | split | endscreen (same schema as the old TOML kits)
+    "hold": 20,                          // seconds, for slides without narration (end screen)
+    "recording": "recordings/s01_hook.webm",   // Robbe's own take
+    "spoken": "what Robbe said (transcript)",
+    "audio": "audio/s01_hook.wav",       // the narrator, cut per slide
+    "words": [["Fifteen", 0.12, 0.48]],  // word, start, end in seconds within this slide's audio
+    "audioDuration": 25.4,
+    "audioScript": "the script the audio was made from (to warn when the text changed)",
+    "voiceMode": "narrator"              // narrator (TTS) | mine (voice changer on Robbe's take)
+  }],
+  "requests": [{ "kind": "polish" }]     // new kind: rewrite slide.spoken into British English
+}
+```
+
+Timing inside a graphic: `at` / `until` / `start` are seconds or a narration phrase, for
+example `"at": "Hull City"`, `"at": "the next #2 +0.5"` (second time the phrase is said, half a
+second later). Graphics after the first start at their `start`. The renderer is
+`match-tagger-site/yt-render.js` (a port of `anim.py`, `visuals.py` and `endscreen.py` from the
+video kits), so graphics look the same as in videos 1 to 3.
+
+Extra folders in a video: `recordings/` (Robbe's takes), `audio/take*_*.mp3` (narrator takes
+before cutting). In the videos root: `crests/<CODE>.png` (club crests, used by every video) and
+`templates.json` (Robbe's own saved graphics).
+
+Old Python kits (videos 1 to 3) convert with
+`python3 youtube/tools/import_kit.py <kit folder> <videos folder>/<NN-slug>`.
